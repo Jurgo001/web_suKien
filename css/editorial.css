@@ -1,0 +1,1767 @@
+/* ==========================================================================
+   EVENTORA V3 — STITCH ATELIER EDITORIAL LAYOUTS & BOOTSTRAP COMPONENTS
+   Header, Hero, Metrics, Manifesto, Cards, Lookbook, Studio 3D, Modal, Footer
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ANNOUNCEMENT BAR & STICKY ATELIER HEADER (ZERO LAYOUT-SHIFT JITTER)
+   -------------------------------------------------------------------------- */
+.ev-topline {
+  background-color: #00130C;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  line-height: 1.4;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.ev-navbar {
+  background-color: var(--ev-bg);
+  border-bottom: 1px solid var(--ev-border);
+  height: 76px;
+  padding-top: 0;
+  padding-bottom: 0;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.site-header.navbar-scrolled .ev-navbar {
+  background-color: rgba(251, 249, 245, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgba(0, 19, 12, 0.08);
+}
+
+body.dark .site-header.navbar-scrolled .ev-navbar {
+  background-color: rgba(19, 20, 18, 0.94);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+}
+
+.ev-brand {
+  font-family: var(--ev-font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ev-ink);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ev-brand:hover {
+  color: var(--ev-ink);
+}
+
+.ev-brand-mark {
+  color: var(--ev-accent);
+  font-size: 0.95rem;
+}
+
+.ev-nav-list .nav-link {
+  color: var(--ev-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  transition: color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.ev-nav-list .nav-link:hover {
+  color: var(--ev-primary);
+}
+
+body.dark .ev-nav-list .nav-link:hover {
+  color: var(--ev-accent);
+}
+
+.ev-nav-list .nav-link.active {
+  color: var(--ev-primary);
+  border-bottom-color: var(--ev-primary);
+}
+
+body.dark .ev-nav-list .nav-link.active {
+  color: var(--ev-accent);
+  border-bottom-color: var(--ev-accent);
+}
+
+.ev-nav-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--ev-border);
+  border-radius: 50%;
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  cursor: pointer;
+  transition: border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out;
+}
+
+.ev-nav-action:hover {
+  border-color: var(--ev-primary);
+  color: var(--ev-accent);
+}
+
+body.dark .ev-nav-action:hover {
+  border-color: var(--ev-accent);
+}
+
+.ev-nav-action:active {
+  transform: scale(0.95);
+}
+
+.ev-nav-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ev-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ev-accent);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body.dark .ev-nav-badge {
+  color: #281900;
+}
+
+/* --------------------------------------------------------------------------
+   2. EDITORIAL HERO SECTION (STITCH HOME)
+   -------------------------------------------------------------------------- */
+.ev-hero {
+  position: relative;
+  min-height: 560px;
+  background-color: #00130C;
+  color: #FFFFFF;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  opacity: 0.52;
+  z-index: -2;
+  transition: opacity 400ms ease, transform 550ms var(--ev-ease);
+}
+
+.ev-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(0, 19, 12, 0.88) 0%, rgba(0, 19, 12, 0.52) 52%, rgba(0, 19, 12, 0.18) 100%),
+    linear-gradient(0deg, rgba(0, 19, 12, 0.72) 0%, transparent 55%);
+}
+
+.ev-hero-content {
+  max-width: 660px;
+  padding: 5.5rem 0 4.5rem;
+}
+
+.ev-hero .ev-eyebrow {
+  color: #FED392;
+  margin-bottom: 1rem;
+}
+
+.ev-hero h1 {
+  color: #FFFFFF;
+  font-size: clamp(2.25rem, 5vw, 3.65rem);
+  line-height: 1.08;
+  font-weight: 500;
+}
+
+.ev-hero h1 em {
+  color: #FED392;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ev-hero p {
+  color: #DDF7E8;
+  font-size: 1rem;
+  max-width: 540px;
+  margin: 1.25rem 0 1.75rem;
+  line-height: 1.65;
+}
+
+.ev-hero-controls {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #DDF7E8;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-hero-controls .ev-hero-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(221, 247, 232, 0.45);
+  background: rgba(19, 41, 32, 0.75);
+  color: #FFFFFF;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.ev-hero-controls .ev-hero-nav-btn:hover {
+  background: #FED392;
+  border-color: #FED392;
+  color: #281900;
+}
+
+/* --------------------------------------------------------------------------
+   3. ARCHITECTURAL METRICS STRIP & MANIFESTO SPLIT
+   -------------------------------------------------------------------------- */
+.ev-stats-wrap {
+  background-color: #FAF7F2;
+  border-top: 1px solid rgba(24, 40, 34, 0.05);
+  border-bottom: 1px solid rgba(24, 40, 34, 0.06);
+  box-shadow: 0 12px 32px rgba(22, 38, 32, 0.05);
+  padding: 0.65rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+body.dark .ev-stats-wrap {
+  background-color: #1A1D1B;
+  border-top-color: rgba(217, 187, 134, 0.1);
+  border-bottom-color: rgba(217, 187, 134, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.ev-stat-item {
+  padding: 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ev-stat-item strong {
+  font-family: var(--ev-font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ev-ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-stat-item span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+}
+
+.ev-manifesto-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ev-radius-md);
+  border: 1px solid var(--ev-border);
+  overflow: hidden;
+}
+
+.ev-manifesto-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ev-feature-list {
+  border-top: 1px solid var(--ev-border);
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-feature-line {
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-feature-line:last-child {
+  border-bottom: 0;
+}
+
+.ev-feature-arrow {
+  color: var(--ev-accent);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. CATEGORY CHIPS, LUXURY PRODUCT CARDS & SERVICE CARDS
+   -------------------------------------------------------------------------- */
+.ev-category-tile {
+  width: 100%;
+  border: 1px solid rgba(24, 40, 34, 0.1);
+  border-radius: var(--ev-radius-md);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  color: var(--ev-ink);
+  font-weight: 500;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 250ms var(--ev-ease), color 300ms ease;
+}
+
+.ev-category-tile:hover,
+.ev-category-tile.active {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(201, 162, 93, 0.65);
+  transform: translateY(-2px);
+}
+
+body.dark .ev-category-tile {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(217, 187, 134, 0.18);
+  color: #FAF7F2;
+}
+
+body.dark .ev-category-tile:hover,
+body.dark .ev-category-tile.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(201, 162, 93, 0.65);
+}
+
+.ev-category-thumb {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--ev-border);
+  background-color: var(--ev-surface-subtle);
+}
+
+.ev-category-thumb img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* Stitch Luxury Product Card — Ultra-Thin Hairline & Soft Glass */
+.ev-card {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--ev-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(22, 38, 32, 0.04);
+  transition: transform 320ms var(--ev-ease), border-color 220ms ease-out, box-shadow 280ms ease;
+}
+
+body.dark .ev-card {
+  background-color: rgba(31, 32, 30, 0.86);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.26);
+}
+
+.ev-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 93, 0.42);
+  box-shadow: 0 16px 38px rgba(22, 38, 32, 0.09);
+}
+
+body.dark .ev-card:hover {
+  border-color: rgba(217, 187, 134, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+}
+
+.ev-card-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ev-surface-subtle);
+}
+
+.ev-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ev-card:hover .ev-card-media img {
+  transform: scale(1.05);
+}
+
+.ev-product-media {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px 16px 0 0;
+}
+
+.ev-glass-badge {
+  background: rgba(22, 38, 32, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FAF7F2;
+  border: 1px solid rgba(217, 187, 134, 0.34);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Floating Glass Dock trượt lên từ đáy khung ảnh khi rê chuột vào card */
+.ev-card-dock {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(22, 38, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 187, 134, 0.32);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  pointer-events: none;
+  transition:
+    opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-card:hover .ev-card-dock,
+.ev-card:focus-within .ev-card-dock {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ev-card-dock {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+}
+
+.ev-dock-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0.42rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF7F2;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.ev-dock-btn:hover {
+  background: rgba(201, 162, 93, 0.92);
+  color: #162620;
+}
+
+.ev-dock-btn.is-comparing {
+  background: #C9A25D;
+  color: #162620;
+  font-weight: 600;
+}
+
+.service-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--ev-surface-subtle);
+}
+
+.service-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ev-card:hover .service-photo img {
+  transform: scale(1.05);
+}
+
+.ev-card-float-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  font-size: 0.7rem;
+  padding: 0.32em 0.72em;
+}
+
+.ev-card-float-wish {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+}
+
+.ev-product-category {
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ev-accent-text);
+}
+
+.ev-product-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.38;
+  min-height: 2.75em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ev-product-title:hover {
+  color: var(--ev-accent-text);
+}
+
+/* Filter Pill Chips (Stitch chip-action / chip-filter-idle) */
+.ev-tabs .nav-link {
+  border: 1px solid var(--ev-border);
+  border-radius: 999px;
+  padding: 0.42rem 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ev-ink);
+  background-color: var(--ev-surface);
+  cursor: pointer;
+  transition: all 150ms ease-out;
+}
+
+.ev-tabs .nav-link:hover {
+  border-color: var(--ev-primary);
+}
+
+.ev-tabs .nav-link.active {
+  background-color: var(--ev-primary);
+  border-color: var(--ev-primary);
+  color: #FFFFFF;
+}
+
+body.dark .ev-tabs .nav-link.active {
+  background-color: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: #281900;
+}
+
+/* --------------------------------------------------------------------------
+   5. THEME LOOKBOOK, STUDIO 3D SHOWCASE & SERVICE PACKAGES
+   -------------------------------------------------------------------------- */
+.ev-event-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 300px;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ev-radius-md);
+  border: 1px solid var(--ev-border);
+  overflow: hidden;
+  background-color: #00130C;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  isolation: isolate;
+  transition: transform 320ms var(--ev-ease);
+}
+
+.ev-event-tile:hover {
+  transform: translateY(-4px);
+}
+
+.ev-event-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.82;
+  z-index: -2;
+  transition: transform 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ev-event-tile:hover img {
+  transform: scale(1.05);
+}
+
+.ev-event-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0, 19, 12, 0.94) 0%, rgba(0, 19, 12, 0.36) 52%, transparent 100%);
+}
+
+.ev-event-tile .ev-event-inside {
+  margin-top: auto;
+  padding: 1.4rem;
+  width: 100%;
+}
+
+.ev-event-tile h3 {
+  font-family: var(--ev-font-serif);
+  color: #FFFFFF;
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.ev-event-tile p {
+  color: #DDF7E8;
+  font-size: 0.8rem;
+  margin-bottom: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Interactive Studio 3D Showcase Section (Stitch #studio-3d) */
+.ev-studio-showcase {
+  background-color: #132920;
+  color: #DDF7E8;
+  padding: 84px 0;
+}
+
+.ev-studio-showcase h2 {
+  color: #FFFFFF;
+}
+
+.ev-studio-showcase p {
+  color: #DDF7E8;
+}
+
+.ev-banner {
+  background-color: #132920;
+  color: #DDF7E8;
+  border-radius: var(--ev-radius-md);
+  overflow: hidden;
+}
+
+.ev-banner h2 {
+  color: #FFFFFF;
+}
+
+.ev-banner p {
+  color: #DDF7E8;
+}
+
+/* Service Packages Cards (Stitch Atelier Basic / Premium / Luxury) */
+.ev-package-card {
+  background-color: var(--ev-surface);
+  border: 1px solid var(--ev-border);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  height: 100%;
+  box-shadow: 0 10px 28px rgba(22, 38, 32, 0.05);
+}
+
+.ev-package-card.is-featured {
+  background: linear-gradient(155deg, #162620 0%, #0D1A15 100%);
+  color: #FAF7F2;
+  border: 1.5px solid rgba(201, 162, 93, 0.65);
+  box-shadow:
+    0 24px 54px rgba(22, 38, 32, 0.28),
+    0 0 0 1px rgba(233, 206, 150, 0.25);
+  animation: evChampagneBorderGlow 4.5s ease-in-out infinite alternate;
+}
+
+@media (min-width: 768px) {
+  .ev-package-card.is-featured {
+    --ev-base-y: -14px;
+  }
+}
+
+.ev-package-card.is-featured .ev-eyebrow {
+  color: #E9CE96;
+}
+
+.ev-package-card.is-featured h3,
+.ev-package-card.is-featured .ev-package-price {
+  color: #FAF7F2;
+}
+
+.ev-package-card.is-featured .ev-muted {
+  color: rgba(221, 247, 232, 0.8);
+}
+
+.ev-package-card.is-featured .ev-package-price {
+  border-top-color: rgba(217, 187, 134, 0.26);
+  border-bottom-color: rgba(217, 187, 134, 0.26);
+  color: #E9CE96;
+}
+
+@keyframes evChampagneBorderGlow {
+  0% {
+    border-color: rgba(201, 162, 93, 0.45);
+    box-shadow:
+      0 22px 48px rgba(22, 38, 32, 0.26),
+      0 0 18px rgba(201, 162, 93, 0.14);
+  }
+  100% {
+    border-color: rgba(233, 206, 150, 0.88);
+    box-shadow:
+      0 28px 58px rgba(22, 38, 32, 0.34),
+      0 0 32px rgba(233, 206, 150, 0.32);
+  }
+}
+
+.ev-package-price {
+  padding: 1rem 0;
+  border-top: 1px solid var(--ev-border);
+  border-bottom: 1px solid var(--ev-border);
+  font-family: var(--ev-font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ev-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   6. STORE FILTER, PRODUCT DETAIL, CART, ADMIN & STUDIO 3D WORKBENCH
+   -------------------------------------------------------------------------- */
+.ev-filter-sticky {
+  position: sticky;
+  top: 96px;
+}
+
+.ev-search-icon-wrap {
+  position: relative;
+}
+
+.ev-search-icon-wrap .ev-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ev-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.ev-search-icon-wrap .form-control {
+  padding-left: 2.3rem;
+}
+
+.ev-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem 0.25rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--ev-surface-subtle);
+  border: 1px solid var(--ev-border);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ev-ink);
+}
+
+.ev-active-chip button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ev-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ev-active-chip button:hover {
+  background-color: var(--ev-surface-high);
+  color: var(--ev-ink);
+}
+
+/* Product Detail Gallery & Specs */
+.ev-detail-frame {
+  position: relative;
+  border-radius: var(--ev-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--ev-border);
+  background-color: var(--ev-surface-subtle);
+}
+
+.ev-detail-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.ev-detail-3d-chip {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--ev-border);
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.ev-detail-3d-chip:hover {
+  border-color: var(--ev-primary);
+}
+
+.ev-detail-thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ev-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--ev-border);
+  background-color: var(--ev-surface-subtle);
+  opacity: 0.78;
+  cursor: pointer;
+  transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+.ev-detail-thumb:hover,
+.ev-detail-thumb.is-active {
+  opacity: 1;
+  border: 2px solid var(--ev-primary);
+}
+
+.ev-detail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ev-spec-list {
+  border-top: 1px solid var(--ev-border);
+}
+
+.ev-spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--ev-border);
+  font-size: 0.82rem;
+}
+
+.ev-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--ev-surface);
+  box-shadow: 0 0 0 1px var(--ev-border-strong);
+  display: inline-block;
+}
+
+.ev-summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.ev-summary-total {
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-top: 1px solid var(--ev-border);
+  margin-top: 0.6rem;
+  padding-top: 0.85rem;
+}
+
+.ev-cart-thumb {
+  width: 76px;
+  height: 64px;
+  border-radius: var(--ev-radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Admin Sidebar Menu */
+.ev-admin-menu .nav-link {
+  text-align: left;
+  border-radius: var(--ev-radius-sm);
+  color: var(--ev-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  background: transparent;
+}
+
+.ev-admin-menu .nav-link:hover {
+  background-color: var(--ev-bg-alt);
+}
+
+.ev-admin-menu .nav-link.active {
+  background-color: var(--ev-primary);
+  color: #FFFFFF;
+}
+
+body.dark .ev-admin-menu .nav-link.active {
+  background-color: var(--ev-accent);
+  color: #281900;
+}
+
+.ev-kpi-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ev-accent), var(--ev-accent-soft));
+}
+
+/* Studio 3D Dynamic Theme-Reactive Atelier Surface */
+body.studio-themed {
+  background: var(--studio-page-bg, #131412) !important;
+  color: var(--studio-page-ink, #E4E2DE);
+  transition: background 480ms var(--ev-ease), color 240ms ease;
+}
+
+body.studio-themed .ev-pagehead {
+  background: transparent;
+  border-bottom-color: var(--studio-panel-border, #424844);
+}
+
+body.studio-themed .ev-pagehead h1,
+body.studio-themed h2,
+body.studio-themed h3 {
+  color: var(--studio-page-ink, #E4E2DE);
+}
+
+body.studio-themed .ev-pagehead p,
+body.studio-themed .ev-muted {
+  color: var(--studio-page-muted, #C2C8C3) !important;
+}
+
+body.studio-themed .ev-panel {
+  background-color: var(--studio-panel-bg, #1B1C1A);
+  border-color: var(--studio-panel-border, #424844);
+  color: var(--studio-page-ink, #E4E2DE);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.studio-themed .ev-eyebrow {
+  color: var(--studio-accent, #E9C080);
+}
+
+body.studio-themed .ev-studio-prop-btn {
+  background-color: transparent;
+  color: var(--studio-page-ink, #E4E2DE);
+  border: 0;
+  border-bottom: 1px solid var(--studio-panel-border, #424844);
+  border-radius: 0;
+}
+
+body.studio-themed .ev-studio-prop-btn:hover {
+  background-color: var(--studio-chip-bg, rgba(233, 192, 128, 0.1));
+  border-bottom-color: var(--studio-accent, #E9C080);
+}
+
+body.studio-themed .ev-studio-prop-add {
+  border-color: var(--studio-panel-border, #424844);
+  color: var(--studio-accent, #E9C080);
+}
+
+body.studio-themed .ev-btn-outline {
+  background-color: var(--studio-panel-bg, rgba(27, 28, 26, 0.65));
+  color: var(--studio-page-ink, #E4E2DE);
+  border-color: var(--studio-panel-border, #424844);
+}
+
+body.studio-themed .ev-btn-outline:hover {
+  border-color: var(--studio-accent, #E9C080);
+  color: var(--studio-page-ink, #FFFFFF);
+}
+
+body.studio-themed .ev-btn-gold {
+  background-color: #785923;
+  border-color: #785923;
+  color: #FFFFFF;
+}
+
+body.studio-themed .form-control,
+body.studio-themed .form-select {
+  background-color: var(--studio-input-bg, #1F201E);
+  color: var(--studio-page-ink, #E4E2DE);
+  border-color: var(--studio-panel-border, #424844);
+}
+
+body.studio-themed .form-label {
+  color: var(--studio-page-muted, #C2C8C3);
+}
+
+.ev-studio-stage {
+  position: relative;
+  border-radius: var(--ev-radius-md);
+  overflow: hidden;
+  border: 1px solid #424844;
+  background-color: #0E0E0C;
+}
+
+.ev-studio-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(460px, 60vh, 640px);
+  background: radial-gradient(ellipse at center, #1b2822, #0E0E0C);
+  touch-action: none;
+  cursor: grab;
+}
+
+.ev-studio-canvas:active {
+  cursor: grabbing;
+}
+
+.ev-studio-canvas.is-dragging-obj {
+  cursor: move;
+}
+
+.ev-studio-canvas.is-hovering-obj {
+  cursor: pointer;
+}
+
+.ev-studio-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.ev-studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background-color: rgba(27, 28, 26, 0.88);
+  border: 1px solid #424844;
+  color: #E4E2DE;
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-studio-pill-accent {
+  color: #E9C080;
+}
+
+.ev-studio-dock-wrap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ev-studio-dock {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  background-color: rgba(27, 28, 26, 0.92);
+  border: 1px solid #424844;
+}
+
+.ev-studio-dock-btn {
+  border: 0;
+  background: transparent;
+  color: #E4E2DE;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ev-studio-dock-btn:hover {
+  background-color: #2A2A28;
+}
+
+.ev-studio-dock-btn.is-active {
+  background-color: #E9C080;
+  color: #432C00;
+}
+
+/* Chế độ Tham quan toàn màn hình (Walkthrough) */
+.ev-studio-stage.is-walkthrough {
+  position: fixed;
+  inset: 0;
+  z-index: 1085;
+  border-radius: 0;
+  border: 0;
+  background: #0d0f12;
+}
+
+.ev-studio-stage.is-walkthrough .ev-studio-canvas {
+  width: 100vw;
+  height: 100vh;
+}
+
+.ev-studio-stage.is-walkthrough .ev-studio-hud-top,
+.ev-studio-stage.is-walkthrough .ev-studio-dock-wrap {
+  display: none;
+}
+
+.ev-walkthrough-hud {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ev-studio-stage.is-walkthrough .ev-walkthrough-hud {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.ev-walkthrough-bar {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(19, 20, 18, 0.82);
+  color: #E4E2DE;
+  backdrop-filter: blur(12px);
+  border: 1px solid #424844;
+}
+
+.ev-walk-pad {
+  pointer-events: auto;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 42px);
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(19, 20, 18, 0.8);
+  border: 1px solid #424844;
+}
+
+.ev-walk-pad button {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  border: 1px solid #424844;
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ev-walk-pad button:hover,
+.ev-walk-pad button:active {
+  background: #E9C080;
+  color: #281900;
+  border-color: #E9C080;
+}
+
+/* Home Interactive 3D Stage & Quick Product 3D Viewer Modal (Stitch Split) */
+.ev-home-stage-canvas {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 46vh, 480px);
+  border-radius: var(--ev-radius-md);
+  cursor: grab;
+  touch-action: none;
+}
+
+.ev-home-stage-canvas:active {
+  cursor: grabbing;
+}
+
+.ev-viewer-3d-viewport {
+  position: relative;
+  background-color: #132920;
+  min-height: 460px;
+  border-radius: var(--ev-radius-md);
+  overflow: hidden;
+  border: 1px solid #424844;
+}
+
+.ev-product-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 460px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ev-concept-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #424844;
+  background: transparent;
+  color: #DDF7E8;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.ev-concept-pill:hover {
+  color: #FFFFFF;
+  border-color: #FED392;
+}
+
+.ev-concept-pill.active {
+  background: #C9A25D;
+  border-color: #C9A25D;
+  color: #1A1408;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(201, 162, 93, 0.28);
+}
+
+.ev-concept-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  display: inline-block;
+}
+
+.ev-studio-props {
+  max-height: 460px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-right: 4px;
+}
+
+.ev-studio-prop-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  padding: 0.65rem 0.45rem;
+  background-color: transparent;
+  color: var(--ev-ink);
+  border: 0;
+  border-bottom: 1px solid var(--ev-border);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.ev-studio-prop-add {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #424844;
+  color: #E9C080;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.studio-fallback {
+  border: 1px solid var(--ev-border);
+  background: var(--ev-surface);
+  border-radius: var(--ev-radius-md);
+  overflow: hidden;
+}
+
+.studio-fallback img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+/* --------------------------------------------------------------------------
+   6B. FLOATING COMPARE BAR & COMPARE MODAL TABLE
+   -------------------------------------------------------------------------- */
+.ev-compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 140%);
+  z-index: 1045;
+  width: min(920px, calc(100vw - 28px));
+  padding: 0.8rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(0, 19, 12, 0.94);
+  color: #DDF7E8;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(254, 211, 146, 0.35);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 300ms var(--ev-ease), opacity 220ms ease;
+}
+
+.ev-compare-bar.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ev-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.55rem 0.3rem 0.3rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  max-width: 190px;
+}
+
+.ev-compare-chip img {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ev-compare-chip-remove {
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ev-compare-chip-remove:hover {
+  background: #BA1A1A;
+}
+
+.ev-btn.is-comparing {
+  background-color: rgba(120, 89, 35, 0.14);
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-text);
+  font-weight: 600;
+}
+
+.ev-compare-table th {
+  width: 170px;
+  background-color: var(--ev-bg-alt);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ev-muted);
+}
+
+.ev-compare-table td {
+  min-width: 190px;
+  vertical-align: top;
+}
+
+.ev-compare-table .ev-compare-photo {
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ev-radius-sm);
+  object-fit: cover;
+  margin-bottom: 0.65rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. OFFCANVAS, MODAL, TOAST & SHARED STITCH FOOTER
+   -------------------------------------------------------------------------- */
+.ev-offcanvas {
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+}
+
+.ev-side-offcanvas {
+  --bs-offcanvas-width: 440px;
+}
+
+.ev-quick-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-quick-item img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--ev-radius-sm);
+  object-fit: cover;
+}
+
+.ev-modal .modal-content {
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-md);
+  box-shadow: var(--ev-shadow-lg);
+}
+
+.ev-toast-wrap {
+  z-index: 1090;
+  bottom: 72px !important;
+}
+
+.ev-toast {
+  background-color: #00130C;
+  color: #FFFFFF;
+  border-left: 4px solid #FED392 !important;
+  border-radius: var(--ev-radius-md);
+  box-shadow: var(--ev-shadow-lg);
+  min-width: 280px;
+}
+
+.ev-toast.ev-toast-success {
+  border-left-color: #34D399 !important;
+}
+
+.ev-toast.ev-toast-warning {
+  border-left-color: #FDB022 !important;
+}
+
+.ev-toast.ev-toast-danger {
+  border-left-color: #F97066 !important;
+}
+
+.ev-back-top {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 1020;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--ev-border);
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  box-shadow: var(--ev-shadow-md);
+  display: none;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 150ms var(--ev-ease), border-color 150ms ease;
+}
+
+.ev-back-top:hover {
+  border-color: var(--ev-primary);
+  transform: translateY(-2px);
+}
+
+.ev-theme-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 1055;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--ev-border-strong);
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  box-shadow: var(--ev-shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 150ms var(--ev-ease), border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.ev-theme-fab:hover {
+  border-color: var(--ev-accent);
+  color: var(--ev-accent-text);
+  transform: translateY(-2px);
+}
+
+.ev-theme-fab:active {
+  transform: scale(0.96);
+}
+
+/* --------------------------------------------------------------------------
+   7B. STITCH SPLIT AUTH (ĐĂNG NHẬP & ĐĂNG KÝ — ẨN HEADER/FOOTER)
+   -------------------------------------------------------------------------- */
+body.on-auth .ev-topline,
+body.on-auth #header,
+body.on-auth #footer,
+body.on-auth #compareBar {
+  display: none !important;
+}
+
+.ev-auth-shell {
+  min-height: 100vh;
+  background-color: var(--ev-bg);
+}
+
+.ev-auth-visual {
+  position: relative;
+  background-color: #00130C;
+  color: #FFFFFF;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.25rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (min-width: 992px) {
+  .ev-auth-visual {
+    min-height: 100vh;
+    padding: 3rem;
+  }
+}
+
+.ev-auth-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  z-index: -2;
+}
+
+.ev-auth-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0, 19, 12, 0.94) 0%, rgba(0, 19, 12, 0.35) 55%, rgba(0, 19, 12, 0.15) 100%);
+}
+
+.ev-auth-visual h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  line-height: 1.15;
+}
+
+.ev-auth-visual p {
+  color: #DDF7E8;
+  max-width: 440px;
+}
+
+.ev-auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  background-color: var(--ev-bg);
+}
+
+.ev-auth-card {
+  width: 100%;
+  max-width: 440px;
+  animation: ev-view-rise 360ms var(--ev-ease) both;
+}
+
+.ev-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--ev-surface-subtle);
+  border: 1px solid var(--ev-border);
+}
+
+.ev-auth-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ev-muted);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.ev-auth-tab:hover {
+  color: var(--ev-ink);
+}
+
+.ev-auth-tab.is-active {
+  background-color: var(--ev-primary);
+  color: #FFFFFF;
+}
+
+body.dark .ev-auth-tab.is-active {
+  background-color: var(--ev-accent);
+  color: #281900;
+}
+
+.ev-pass-wrap {
+  position: relative;
+}
+
+.ev-pass-wrap .form-control {
+  padding-right: 2.75rem;
+}
+
+.ev-pass-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ev-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ev-pass-toggle:hover {
+  color: var(--ev-ink);
+}
+
+.ev-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--ev-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ev-auth-divider::before,
+.ev-auth-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--ev-border);
+}
+
+.ev-footer {
+  background-color: #00130C;
+  color: #FFFFFF;
+  padding: 4rem 0 1.75rem;
+  border-top: 1px solid #424844;
+}
+
+.ev-footer h3 {
+  color: #FED392;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.ev-footer a {
+  display: block;
+  color: #DDF7E8;
+  font-size: 0.82rem;
+  padding: 0.25rem 0;
+}
+
+.ev-footer a:hover {
+  color: #FFFFFF;
+}
+
+.ev-footer p {
+  color: #DDF7E8;
+  font-size: 0.82rem;
+}
+
+.ev-footer-bottom {
+  border-top: 1px solid #424844;
+  font-size: 0.76rem;
+  color: #C2C8C3;
+}

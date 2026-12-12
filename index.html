@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00130C">
+  <meta name="description" content="EVENTORA — Kiến tạo không gian sự kiện tinh tế, cửa hàng thiết bị mua/thuê và Studio 3D Three.js trực quan.">
+  <title>EVENTORA — Kiến tạo không gian sự kiện tinh tế</title>
+
+  <!-- Google Fonts (Stitch Atelier Typography: Crimson Pro + Be Vietnam Pro, dự phòng Georgia & Segoe UI khi offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Recursive:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 Local (chạy offline hoàn toàn) -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+
+  <!-- Hệ thống CSS EVENTORA Atelier (Bootstrap 5 + Stitch Design Tokens + Scroll & Pro Effects) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/scroll-effects.css">
+  <link rel="stylesheet" href="css/pro-effects.css">
+</head>
+<body>
+  <!-- Màn hình Intro Chào Mừng (Cinematic Preloader · Xanh rêu & Vàng champagne) -->
+  <div id="ev-intro" class="ev-intro" role="dialog" aria-modal="true" aria-label="Chào mừng đến với EVENTORA" aria-hidden="true">
+    <video id="introVideo" class="ev-intro-video" muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="ev-intro-dust" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="ev-intro-center">
+      <div class="ev-intro-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
+          <circle cx="32" cy="32" r="29" stroke="rgba(201,162,93,0.45)" stroke-width="1" stroke-dasharray="3 4"></circle>
+          <circle cx="32" cy="32" r="22" stroke="rgba(201,162,93,0.28)" stroke-width="0.75"></circle>
+          <path d="M32 14L35.4 28.6L50 32L35.4 35.4L32 50L28.6 35.4L14 32L28.6 28.6L32 14Z" fill="#C9A25D"></path>
+        </svg>
+      </div>
+      <p class="ev-intro-eyebrow">EVENTORA ATELIER · LUXURY EVENT STUDIO</p>
+      <div class="ev-intro-title-mask">
+        <h1 class="ev-intro-title">EVENTORA <span class="ev-intro-plus">+</span></h1>
+      </div>
+      <div class="ev-intro-progress-track" aria-hidden="true">
+        <div class="ev-intro-progress-fill"></div>
+      </div>
+    </div>
+    <button type="button" id="ev-intro-skip" class="ev-intro-skip" data-act="skip-intro">
+      Bỏ qua Intro →
+    </button>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('eventora_intro_seen') !== '1') {
+          var el = document.getElementById('ev-intro');
+          if (el) {
+            el.classList.add('is-active');
+            el.setAttribute('aria-hidden', 'false');
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Liên kết bỏ qua điều hướng (Accessibility) -->
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <!-- Thanh tiến trình mảnh màu champagne khi chuyển trang -->
+  <div id="route-progress" class="route-progress" aria-hidden="true"></div>
+
+  <!-- Floating Glassy Sidebar V5 (Desktop Frosted Liquid Glass Navigation) -->
+  <aside id="ev-glass-sidebar" class="ev-glass-sidebar" aria-label="Điều hướng chính EVENTORA"></aside>
+  <div id="ev-sb-submenu" class="ev-sb-submenu" role="menu" aria-hidden="true"></div>
+
+  <!-- Thanh thông báo trên cùng (cuộn tự nhiên theo trang, không gây giật sticky header) -->
+  <div class="ev-topline text-center">
+    EVENTORA ATELIER &nbsp;·&nbsp; KHÔNG GIAN SỰ KIỆN &amp; STUDIO 3D TRỰC QUAN
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PHẦN ĐẦU TRANG (STITCH ATELIER STICKY HEADER & BOOTSTRAP 5 NAVBAR)    -->
+  <!-- ===================================================================== -->
+  <header id="header" class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg ev-navbar" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="navbar-brand ev-brand" href="#home">
+          EVENTORA<span class="ev-brand-mark" aria-hidden="true">✦</span>
+        </a>
+
+        <div class="collapse navbar-collapse justify-content-center" id="desktopNav">
+          <ul class="navbar-nav gap-lg-3 ev-nav-list">
+            <li class="nav-item"><a class="nav-link active" href="#home">Trang chủ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Dịch vụ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#shop">Cửa hàng</a></li>
+            <li class="nav-item"><a class="nav-link" href="#events">Bộ sưu tập</a></li>
+            <li class="nav-item"><a class="nav-link" href="#studio">Studio 3D</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
+          </ul>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ev-nav-tools">
+          <button class="ev-nav-action" type="button" data-act="search" aria-label="Tìm kiếm" title="Tìm kiếm">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          </button>
+          <button class="ev-nav-action" type="button" data-act="header-wish" aria-label="Yêu thích" title="Yêu thích">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 4.1-8.8 9.6-8.8 9.6S3.2 12.7 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"></path></svg>
+            <span class="badge rounded-pill ev-nav-badge">0</span>
+          </button>
+          <button class="ev-nav-action" type="button" data-act="header-cart" aria-label="Giỏ hàng" title="Giỏ hàng">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"></path><path d="M9 8V5a3 3 0 0 1 6 0v3"></path></svg>
+            <span class="badge rounded-pill ev-nav-badge">0</span>
+          </button>
+          <button class="ev-btn ev-btn-sm" type="button" data-act="header-account" aria-label="Đăng nhập">
+            Đăng nhập
+          </button>
+          <button class="ev-nav-action d-lg-none" type="button" data-act="menu" aria-label="Mở menu điều hướng" title="Menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- NỘI DUNG CHÍNH (SPA VIEW CONTAINER)                                   -->
+  <!-- ===================================================================== -->
+  <main id="main" tabindex="-1">
+    <section class="ev-hero d-flex align-items-end">
+      <div class="container py-5">
+        <div class="ev-hero-content">
+          <span class="ev-eyebrow">EVENTORA · DESIGN &amp; EXPERIENCES</span>
+          <h1 class="display-3">Mỗi khoảnh khắc, <em>một câu chuyện.</em></h1>
+          <p class="lead">Đang khởi tạo không gian sự kiện EVENTORA...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CHÂN TRANG (FOOTER BOOTSTRAP 5 GRID)                                  -->
+  <!-- ===================================================================== -->
+  <div id="footer">
+    <footer class="ev-footer">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4">
+            <a class="ev-brand text-white" href="#home">EVENTORA<span class="ev-brand-mark" aria-hidden="true">✦</span></a>
+            <p class="mt-3">Kiến tạo không gian sự kiện tinh tế, kết hợp cửa hàng thiết bị chuyên nghiệp và Studio thiết kế 3D.</p>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h3>Khám phá</h3>
+            <a href="#home">Trang chủ</a>
+            <a href="#services">Gói sự kiện</a>
+            <a href="#events">Bộ sưu tập</a>
+            <a href="#studio">Studio 3D</a>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h3>Hỗ trợ</h3>
+            <a href="#shop">Cửa hàng</a>
+            <a href="#contact">Liên hệ</a>
+            <a href="#admin">Quản trị</a>
+          </div>
+          <div class="col-12 col-lg-4">
+            <h3>Nhận cảm hứng mới</h3>
+            <p>Cập nhật xu hướng trang trí và ưu đãi sự kiện theo mùa.</p>
+            <p class="small mt-2 mb-0 ev-footer-contact-line">
+              <a class="ev-contact-link ev-contact-link-footer" href="https://www.google.com/maps/search/?api=1&amp;query=TP.+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener noreferrer">TP. Hồ Chí Minh</a>
+              <span class="ev-contact-sep" aria-hidden="true">·</span>
+              <span>Hotline: <a class="ev-contact-link ev-contact-link-footer" href="tel:0901234567">0901 234 567</a></span>
+              <span class="ev-contact-sep" aria-hidden="true">·</span>
+              <a class="ev-contact-link ev-contact-link-footer" href="mailto:hello@eventora.example">hello@eventora.example</a>
+            </p>
+          </div>
+        </div>
+        <div class="ev-footer-bottom d-flex flex-wrap justify-content-end align-items-center gap-2 mt-4 pt-4">
+          <div class="d-flex align-items-center gap-3">
+            <button type="button" class="ev-footer-replay-btn" data-act="replay-intro">Xem lại Intro</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CÁC THÀNH PHẦN TƯƠNG TÁC BOOTSTRAP 5                                  -->
+  <!-- ===================================================================== -->
+
+  <!-- Thanh So Sánh Nổi (Floating Compare Bar) -->
+  <aside
+    id="compareBar"
+    class="ev-compare-bar"
+    aria-label="Thanh so sánh sản phẩm"
+    aria-hidden="true"
+  ></aside>
+
+  <!-- Modal Bảng So Sánh Sản Phẩm (#compareModal) -->
+  <div class="modal fade ev-modal" id="compareModal" tabindex="-1" aria-labelledby="compareModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <div>
+            <span class="ev-eyebrow mb-1">Đối chiếu thông số chi tiết</span>
+            <h2 class="modal-title h4 mb-0" id="compareModalLabel">So sánh sản phẩm</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng bảng so sánh"></button>
+        </div>
+        <div class="modal-body" id="compareModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Menu di động -->
+  <div class="offcanvas offcanvas-start ev-offcanvas" tabindex="-1" id="mobileNavOffcanvas" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h5 ev-brand mb-0" id="mobileNavLabel">
+        EVENTORA<span class="ev-brand-mark" aria-hidden="true">✦</span>
+      </h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng menu"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between" id="mobileNavBody"></div>
+  </div>
+
+  <!-- Offcanvas Giỏ hàng & Yêu thích xem nhanh -->
+  <div class="offcanvas offcanvas-end ev-offcanvas ev-side-offcanvas" tabindex="-1" id="sideOffcanvas" aria-labelledby="sideOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <div>
+        <span class="ev-eyebrow mb-1">Bộ sưu tập của bạn</span>
+        <h2 class="offcanvas-title h4 mb-0" id="sideOffcanvasLabel">Giỏ hàng</h2>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng bảng"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0" id="sideOffcanvasBody"></div>
+  </div>
+
+  <!-- Modal Bootstrap 5 dùng chung (Tìm kiếm, Xem nhanh, Xem 3D, Admin CRUD) -->
+  <div class="modal fade ev-modal" id="modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h2 class="modal-title h4 mb-0" id="modalTitle">EVENTORA</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-act="close" aria-label="Đóng hộp thoại"></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mini Game Lật Thiệp Mời Nhận Ưu Đãi (#voucherGameModal) -->
+  <div class="modal fade ev-modal" id="voucherGameModal" data-bs-backdrop="false" tabindex="-1" aria-labelledby="voucherGameModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <div>
+            <span class="ev-eyebrow mb-1">EVENTORA ATELIER · MYSTERY EVENT CARD</span>
+            <h2 class="modal-title h4 mb-0" id="voucherGameModalLabel">Lật thiệp mời nhận ưu đãi</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng trò chơi ưu đãi"></button>
+        </div>
+        <div class="modal-body" id="voucherGameModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast Bootstrap 5 -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 ev-toast-wrap" aria-live="polite" aria-atomic="true">
+    <div id="toast" class="toast ev-toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex align-items-center">
+        <div class="toast-body" id="toastBody"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Đóng thông báo"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút nổi Mini Game "Nhận Ưu Đãi" cố định góc dưới bên phải (chỉ hiện khi đã đăng nhập) -->
+  <button id="gift-fab" class="ev-gift-fab" type="button" data-act="open-voucher-game" style="display: none;" aria-hidden="true" aria-label="Nhận Ưu Đãi" title="Lật thiệp mời nhận ưu đãi">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+    <span class="ev-gift-label">Nhận Ưu Đãi</span>
+    <span class="ev-gift-count" aria-hidden="true">1</span>
+  </button>
+
+  <!-- Nút cuộn về đầu trang (góc dưới phải + vòng tròn tiến độ SVG) -->
+  <button id="top" class="ev-back-top" type="button" aria-label="Về đầu trang" title="Về đầu trang">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+  </button>
+
+  <!-- Nút nổi chuyển chế độ Sáng / Tối cố định góc dưới phải trên mọi trang -->
+  <button id="theme-fab" class="ev-theme-fab" type="button" data-act="dark" aria-label="Chuyển chế độ Tối" title="Chuyển chế độ Sáng / Tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"></path></svg>
+    <span>Tối</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- THƯ VIỆN LOCAL OFFLINE (BOOTSTRAP 5 + THREE.JS) & MÃ NGUỒN ỨNG DỤNG   -->
+  <!-- ===================================================================== -->
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/three/three.min.js"></script>
+  <script src="assets/vendor/three/OrbitControls.js"></script>
+  <script src="assets/vendor/three/GLTFLoader.js?v=glb3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="data/photos.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="data/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/scroll-effects.js"></script>
+  <script src="js/pro-effects.js?v=glb3"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

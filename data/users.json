@@ -1,0 +1,16 @@
+[
+  {
+    "id": "U1",
+    "name": "Khách demo",
+    "email": "demo@eventora.vn",
+    "role": "customer",
+    "address": "Quận 1, TP. Hồ Chí Minh"
+  },
+  {
+    "id": "U2",
+    "name": "Quản trị demo",
+    "email": "admin@eventora.vn",
+    "role": "admin",
+    "address": "Quận 3, TP. Hồ Chí Minh"
+  }
+]

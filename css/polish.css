@@ -1,0 +1,243 @@
+/* ==========================================================================
+   EVENTORA V3 — FORM VALIDATION, PAGINATION & RESPONSIVE POLISH
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FORM CONTROLS & BOOTSTRAP VALIDATION FEEDBACK
+   -------------------------------------------------------------------------- */
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ev-ink);
+  margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-sm);
+  padding: 0.58rem 0.85rem;
+  font-size: 0.88rem;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  border-color: var(--ev-primary);
+  box-shadow: 0 0 0 0.18rem rgba(0, 19, 12, 0.14);
+}
+
+body.dark .form-control:focus,
+body.dark .form-select:focus {
+  border-color: var(--ev-accent);
+  box-shadow: 0 0 0 0.18rem rgba(233, 192, 128, 0.22);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--ev-danger);
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+  box-shadow: 0 0 0 0.18rem rgba(186, 26, 26, 0.18);
+}
+
+.invalid-feedback {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ev-danger);
+}
+
+.form-check-input:checked {
+  background-color: var(--ev-primary);
+  border-color: var(--ev-primary);
+}
+
+body.dark .form-check-input:checked {
+  background-color: var(--ev-accent);
+  border-color: var(--ev-accent);
+}
+
+/* Accordion FAQ */
+.ev-accordion .accordion-item {
+  background-color: var(--ev-surface);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-md) !important;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.ev-accordion .accordion-button {
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+}
+
+.ev-accordion .accordion-button:not(.collapsed) {
+  background-color: var(--ev-bg-alt);
+  color: var(--ev-ink);
+  box-shadow: none;
+}
+
+.ev-accordion .accordion-button:focus {
+  box-shadow: 0 0 0 0.18rem rgba(120, 89, 35, 0.2);
+}
+
+/* Circular Stitch Pagination */
+.ev-pagination .page-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50% !important;
+  margin: 0 4px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--ev-border);
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-pagination .page-link:hover {
+  border-color: var(--ev-primary);
+  color: var(--ev-primary);
+}
+
+.ev-pagination .page-item.active .page-link {
+  background-color: var(--ev-primary);
+  border-color: var(--ev-primary);
+  color: #FFFFFF;
+}
+
+body.dark .ev-pagination .page-item.active .page-link {
+  background-color: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: #281900;
+}
+
+/* Table responsive */
+.ev-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ev-muted);
+  font-weight: 600;
+  border-bottom-color: var(--ev-border);
+}
+
+.ev-table td {
+  vertical-align: middle;
+  border-bottom-color: var(--ev-border);
+}
+
+/* Stitch Footer Newsletter Input */
+.ev-footer .form-control {
+  background-color: #132920;
+  border-color: #424844;
+  color: #FFFFFF;
+  border-radius: 999px;
+}
+
+.ev-footer .form-control::placeholder {
+  color: #DDF7E8;
+  opacity: 0.78;
+}
+
+.ev-footer .form-control:focus {
+  background-color: #132920;
+  border-color: #FED392;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 0.16rem rgba(254, 211, 146, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESPONSIVE BREAKPOINTS (1024px, 768px, 576px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .ev-stats-wrap .col {
+    border-right: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ev-section {
+    padding: 56px 0;
+  }
+
+  .ev-filter-sticky {
+    position: static;
+  }
+
+  .ev-studio-props {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .ev-hero {
+    min-height: 480px;
+  }
+
+  .ev-hero-content {
+    padding: 3.5rem 0 4.5rem;
+  }
+
+  .ev-studio-canvas {
+    height: 380px;
+  }
+
+  .ev-product-3d-canvas {
+    height: 340px;
+  }
+
+  .ev-viewer-3d-viewport {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .ev-section {
+    padding: 48px 0;
+  }
+
+  .ev-brand {
+    font-size: 1.25rem;
+  }
+
+  .ev-nav-action {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ev-panel,
+  .ev-panel-subtle {
+    padding: 1.15rem;
+  }
+
+  .ev-studio-canvas {
+    height: 320px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. REDUCED MOTION ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

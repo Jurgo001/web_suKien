@@ -1,0 +1,4165 @@
+/* ==========================================================================
+   EVENTORA V3 — HIGH-DRAMA LUXURY INTERACTIVE EFFECTS (60FPS GPU)
+   1. Custom Magnetic Cursor & Champagne Stardust Trail
+   2. 3D Perspective Tilt (±14deg) + Foil Glare Reflection
+   3. Three.js Liquid Silk & 500-Particle Vortex Canvas + Fluid Aurora
+   4. Dual Kinetic Marquee (Velocity Skew) + 3D Split-Text Flip
+   5. Luxury Stage Curtain Wipe (450ms) & Click Sparkle Burst
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CHAMPAGNE STARDUST TRAIL & CLICK BURST PARTICLES
+   -------------------------------------------------------------------------- */
+.ev-stardust,
+.ev-burst-spark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9995;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF4D6 0%, #D9BB86 55%, rgba(201, 162, 93, 0) 100%);
+  box-shadow: 0 0 8px rgba(217, 187, 134, 0.85);
+  will-change: transform, opacity;
+}
+
+.ev-stardust {
+  width: 6px;
+  height: 6px;
+  animation: evStardustFade 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ev-burst-spark {
+  width: 7px;
+  height: 7px;
+  animation: evBurstFly 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes evStardustFade {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--sx, 0px) + var(--dx, 0px)),
+        calc(var(--sy, 0px) + var(--dy, 14px)),
+        0
+      )
+      scale(0.1);
+  }
+}
+
+@keyframes evBurstFly {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--bx, 0px) + var(--tx, 0px)),
+        calc(var(--by, 0px) + var(--ty, 0px)),
+        0
+      )
+      scale(0.15);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. 3D PERSPECTIVE TILT (±14DEG) + FOIL GLARE REFLECTION
+   -------------------------------------------------------------------------- */
+.ev-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--ev-rx, 0deg)) rotateY(var(--ev-ry, 0deg))
+    translate3d(0, calc(var(--ev-base-y, 0px) + var(--ev-tz, 0px)), 0)
+    scale(var(--ev-scale, 1));
+  transition:
+    transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease;
+  will-change: transform;
+}
+
+.ev-tilt-card:hover,
+.ev-card:hover,
+.ev-package-card:hover,
+.ev-event-tile:hover {
+  --ev-tz: -10px;
+  --ev-scale: 1.055;
+  border-color: rgba(201, 162, 93, 0.8);
+  box-shadow:
+    0 28px 56px -12px rgba(22, 38, 32, 0.26),
+    0 10px 24px -8px rgba(22, 38, 32, 0.14),
+    0 0 0 1px rgba(201, 162, 93, 0.45);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+  z-index: 15;
+}
+
+body.dark .ev-tilt-card:hover,
+body.dark .ev-card:hover,
+body.dark .ev-package-card:hover,
+body.dark .ev-event-tile:hover {
+  border-color: rgba(217, 187, 134, 0.82);
+  box-shadow:
+    0 30px 60px -12px rgba(0, 0, 0, 0.6),
+    0 12px 24px -8px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(217, 187, 134, 0.48);
+}
+
+.ev-tilt-card.is-tilting {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1.25, 0.36, 1),
+    box-shadow 320ms ease,
+    border-color 220ms ease;
+  border-color: rgba(201, 162, 93, 0.8);
+  box-shadow:
+    0 28px 56px -12px rgba(22, 38, 32, 0.26),
+    0 10px 24px -8px rgba(22, 38, 32, 0.14),
+    0 0 0 1px rgba(201, 162, 93, 0.45);
+  z-index: 15;
+}
+
+.ev-tilt-card .ev-card-media,
+.ev-tilt-card .ev-card-float-tag,
+.ev-tilt-card .ev-card-float-wish,
+.ev-tilt-card .ev-package-price {
+  transform: translateZ(20px);
+}
+
+/* Border Spotlight Glow */
+.ev-card::before,
+.ev-package-card::before,
+.ev-event-tile::before {
+  pointer-events: none;
+}
+
+.ev-card::before,
+.ev-package-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  z-index: 5;
+  opacity: var(--ev-card-glow, 0);
+  background: radial-gradient(
+    280px circle at var(--ev-cmx, 50%) var(--ev-cmy, 50%),
+    rgba(217, 187, 134, 1) 0%,
+    rgba(201, 162, 93, 0.45) 42%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 220ms ease;
+}
+
+/* Inverse Foil Glare Reflection */
+.ev-foil-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: var(--ev-glare-opacity, 0);
+  background: radial-gradient(
+    360px circle at var(--ev-gx, 50%) var(--ev-gy, 50%),
+    rgba(255, 245, 220, 0.34) 0%,
+    rgba(201, 162, 93, 0.14) 38%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. THREE.JS LIQUID SILK & PARTICLE VORTEX + FLUID AURORA
+   -------------------------------------------------------------------------- */
+.ev-pro-particle-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ev-pro-particle-host > .container,
+.ev-pro-particle-host > .ev-hero-controls {
+  position: relative;
+  z-index: 2;
+}
+
+.ev-pro-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+}
+
+.ev-aurora-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ev-aurora-layer {
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      45% 40% at 20% 25%,
+      rgba(201, 162, 93, 0.28) 0%,
+      rgba(201, 162, 93, 0) 70%
+    ),
+    radial-gradient(
+      50% 45% at 80% 72%,
+      rgba(36, 118, 92, 0.42) 0%,
+      rgba(22, 38, 32, 0) 72%
+    ),
+    radial-gradient(
+      38% 34% at 52% 18%,
+      rgba(254, 211, 146, 0.18) 0%,
+      rgba(217, 187, 134, 0) 68%
+    );
+  animation: evAuroraDrift 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ev-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--ev-spot-opacity, 0);
+  background: radial-gradient(
+    520px circle at var(--ev-mx, 50%) var(--ev-my, 50%),
+    rgba(217, 187, 134, 0.34) 0%,
+    rgba(201, 162, 93, 0.12) 40%,
+    transparent 72%
+  );
+  transition: opacity 280ms ease;
+}
+
+.ev-aurora-host > .container {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes evAuroraDrift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1.5%, 2.5%, 0) scale(1.03);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. DUAL KINETIC MARQUEE (VELOCITY SKEW) & 3D SPLIT-TEXT FLIP
+   -------------------------------------------------------------------------- */
+.ev-kinetic-marquee {
+  position: relative;
+  overflow: hidden;
+  background-color: #162620;
+  border-top: 1px solid rgba(201, 162, 93, 0.35);
+  border-bottom: 1px solid rgba(201, 162, 93, 0.35);
+  padding: 1.15rem 0;
+  user-select: none;
+}
+
+.ev-marquee-row {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+  transform: skewX(var(--ev-marquee-skew, 0deg));
+  transition: transform 120ms ease-out;
+}
+
+.ev-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+  font-family: var(--ev-font-serif);
+  font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FAF7F2;
+  will-change: transform;
+}
+
+.ev-marquee-row.is-reverse .ev-marquee-track {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(217, 187, 134, 0.72);
+  font-style: italic;
+}
+
+.ev-marquee-sep {
+  color: #C9A25D;
+  -webkit-text-stroke: 0;
+  font-style: normal;
+  font-size: 0.9em;
+}
+
+/* 3D Split-Text Flip Reveal (Vietnamese-Safe Line-Height) */
+.ev-split-heading {
+  line-height: 1.26 !important;
+  perspective: 720px;
+}
+
+.ev-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.1em 0.03em 0.18em;
+  margin: -0.1em 0 -0.18em;
+}
+
+.ev-word-inner {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 108%, 0) rotateX(-75deg);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  transition:
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 540ms ease;
+  transition-delay: var(--ev-word-delay, 0ms);
+}
+
+.ev-split-heading.is-split-revealed .ev-word-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* Magnetic & Shimmer Buttons */
+.ev-pro-btn {
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(var(--ev-mag-x, 0px), var(--ev-mag-y, 0px), 0);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    color 180ms ease;
+  will-change: transform;
+}
+
+.ev-pro-btn::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -135%;
+  width: 65%;
+  height: 165%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 12%,
+    rgba(254, 211, 146, 0.55) 50%,
+    transparent 88%
+  );
+  transform: skewX(-20deg);
+  transition: left 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-pro-btn:hover::after {
+  left: 160%;
+}
+
+/* --------------------------------------------------------------------------
+   5. LUXURY STAGE CURTAIN WIPE (450MS ROUTE TRANSITION)
+   -------------------------------------------------------------------------- */
+.ev-curtain-wipe {
+  position: fixed;
+  inset: -2px;
+  width: calc(100vw + 4px);
+  height: calc(100dvh + 4px);
+  z-index: 9990;
+  pointer-events: none;
+  background: linear-gradient(135deg, #162620 0%, #0C1713 100%);
+  border-right: 3px solid #C9A25D;
+  border-left: 3px solid #C9A25D;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  transform: translate3d(-104%, 0, 0);
+  will-change: transform;
+}
+
+.ev-curtain-wipe-brand {
+  font-family: var(--ev-font-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  letter-spacing: 0.24em;
+  color: #FAF7F2;
+}
+
+.ev-curtain-wipe-brand span {
+  color: #C9A25D;
+}
+
+.ev-curtain-wipe.is-entering {
+  visibility: visible;
+  transition: transform 225ms cubic-bezier(0.76, 0, 0.24, 1);
+  transform: translate3d(0, 0, 0);
+}
+
+.ev-curtain-wipe.is-exiting {
+  visibility: visible;
+  transition: transform 225ms cubic-bezier(0.76, 0, 0.24, 1);
+  transform: translate3d(104%, 0, 0);
+}
+
+/* Studio 3D theme switch: subtle 200ms fade on status bar (no full-screen curtain) */
+.ev-studio-hud-top .ev-studio-pill {
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.ev-studio-hud-top.is-theme-fading .ev-studio-pill {
+  opacity: 0.32;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   6. SMOOTH IMAGE SCALE & LIQUID RIPPLE CHO KHUNG HÌNH ẢNH THẺ CARD
+   -------------------------------------------------------------------------- */
+.ev-card-media,
+.ev-product-media,
+.service-photo,
+.ev-event-tile,
+.ev-category-thumb,
+.card-img-wrap,
+.product-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.ev-card-media img,
+.ev-product-media img,
+.service-photo img,
+.ev-event-tile img,
+.ev-category-thumb img,
+.card-img-wrap img,
+.product-media img {
+  will-change: transform, filter;
+  transform-origin: center center;
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-card:hover .ev-card-media img,
+.ev-card:hover .service-photo img,
+.ev-package-card:hover .ev-card-media img,
+.ev-event-tile:hover img,
+.ev-category-tile:hover .ev-category-thumb img,
+.card-img-wrap:hover img,
+.product-media:hover img {
+  transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   7. AMBIENT WARM RADIAL GLOW (ÁNH SÁNG GRADIENT MỀM CHUYỂN SẮC THEO CUỘN)
+   -------------------------------------------------------------------------- */
+.ambient-decor-layer {
+  position: fixed;
+  inset: -2px;
+  width: calc(100vw + 4px);
+  height: calc(100dvh + 4px);
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Bảo đảm toàn bộ nội dung chính, thẻ card và footer luôn nằm TRÊN lớp nền */
+#main,
+main,
+section,
+.ev-footer,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+.card,
+.ev-card,
+.ev-package-card {
+  position: relative;
+  z-index: 2;
+}
+
+.ambient-warm-glow {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52% 44% at var(--amb-x1, 16%) var(--amb-y1, 22%),
+      rgba(201, 162, 93, 0.14) 0%,
+      rgba(201, 162, 93, 0.04) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      48% 42% at var(--amb-x2, 84%) var(--amb-y2, 74%),
+      rgba(22, 38, 32, 0.08) 0%,
+      rgba(201, 162, 93, 0.06) 42%,
+      transparent 72%
+    );
+  transition: opacity 400ms ease;
+}
+
+body.dark .ambient-warm-glow {
+  background:
+    radial-gradient(
+      52% 44% at var(--amb-x1, 16%) var(--amb-y1, 22%),
+      rgba(217, 187, 134, 0.12) 0%,
+      rgba(201, 162, 93, 0.03) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      48% 42% at var(--amb-x2, 84%) var(--amb-y2, 74%),
+      rgba(26, 74, 58, 0.22) 0%,
+      rgba(22, 38, 32, 0.08) 45%,
+      transparent 74%
+    );
+}
+
+/* --------------------------------------------------------------------------
+   8. 3D CENTER-FOCUS INFINITE COVERFLOW CAROUSEL (SINGLE-ROW LUXURY STAGE)
+   -------------------------------------------------------------------------- */
+.ev-coverflow-wrap {
+  position: relative;
+  width: 100%;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.coverflow-stage {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  perspective: 1200px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.coverflow-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.ev-cf-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 328px;
+  max-width: 82vw;
+  transform: translate(-50%, -50%) scale(0.6);
+  transform-origin: center center;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.coverflow-stage.is-dragging .ev-cf-slide {
+  transition: none !important;
+}
+
+.coverflow-stage.is-snapping .ev-cf-slide {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
+}
+
+/* Thẻ sản phẩm rộng rãi, cân đối với chiều rộng container */
+.ev-cf-slide .ev-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 162, 93, 0.22);
+  background-color: var(--ev-surface, #FAF7F2);
+  transform: none !important;
+  box-shadow: 0 16px 34px rgba(22, 38, 32, 0.14);
+}
+
+.ev-cf-slide .ev-card-media.ev-product-media {
+  aspect-ratio: 16 / 10;
+  max-height: 215px;
+}
+
+.ev-cf-slide .card-body {
+  padding: 1rem 1.15rem !important;
+  gap: 0.42rem !important;
+}
+
+.ev-cf-slide .ev-product-title {
+  font-size: 1.08rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Chủ đề Lookbook bên trong sân khấu 3D: rộng 510px × cao 340px */
+.coverflow-stage--themes {
+  height: 460px;
+}
+
+.coverflow-stage--themes .ev-cf-slide {
+  width: 510px;
+  max-width: 86vw;
+  height: 340px;
+}
+
+.coverflow-stage--themes .ev-event-tile {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  aspect-ratio: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(201, 162, 93, 0.24);
+  transform: none !important;
+}
+
+/* Thẻ trung tâm (isCenter): viền champagne sáng, đổ bóng sâu & ánh phản chiếu góc trên */
+.ev-cf-slide.is-center .ev-card,
+.ev-cf-slide.is-center .ev-event-tile {
+  border: 1px solid rgba(201, 162, 93, 0.55);
+  box-shadow: 0 28px 60px rgba(22, 38, 32, 0.22);
+}
+
+body.dark .ev-cf-slide.is-center .ev-card,
+body.dark .ev-cf-slide.is-center .ev-event-tile {
+  border-color: rgba(217, 187, 134, 0.65);
+  box-shadow: 0 30px 64px rgba(0, 0, 0, 0.55);
+}
+
+.ev-cf-slide.is-center .ev-card::after,
+.ev-cf-slide.is-center .ev-event-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 6;
+  background: radial-gradient(
+    260px circle at 18% 12%,
+    rgba(255, 246, 224, 0.24) 0%,
+    rgba(201, 162, 93, 0.08) 40%,
+    transparent 72%
+  );
+}
+
+/* 2 thẻ mờ ngoài bìa (|offset| >= 2): vô hiệu hóa hoàn toàn hover & click để đứng yên */
+.ev-cf-slide.is-edge-card {
+  pointer-events: none !important;
+}
+
+/* Các thẻ 2 bên trong nhóm 3 thẻ chính: click vào sẽ trượt ra giữa */
+.ev-cf-slide.is-active-trio:not(.is-center) {
+  cursor: pointer;
+}
+
+.ev-cf-slide:not(.is-center) a,
+.ev-cf-slide:not(.is-center) button {
+  pointer-events: none;
+}
+
+.ev-cf-slide img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* Nút điều hướng trái / phải thanh lịch */
+.ev-cf-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-65%);
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 162, 93, 0.55);
+  background: rgba(250, 247, 242, 0.92);
+  color: #162620;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(22, 38, 32, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-cf-nav:hover {
+  background: #162620;
+  color: #E9CE96;
+  border-color: #C9A25D;
+  transform: translateY(-65%) scale(1.08);
+}
+
+.ev-cf-prev {
+  left: 12px;
+}
+
+.ev-cf-next {
+  right: 12px;
+}
+
+body.dark .ev-cf-nav {
+  background: rgba(22, 38, 32, 0.88);
+  color: #FAF7F2;
+  border-color: rgba(217, 187, 134, 0.55);
+}
+
+body.dark .ev-cf-nav:hover {
+  background: #C9A25D;
+  color: #162620;
+}
+
+/* Dải chấm chỉ báo (Pagination Dots) */
+.ev-cf-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.48rem;
+  margin-top: 0.75rem;
+}
+
+.ev-cf-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(22, 38, 32, 0.22);
+  cursor: pointer;
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+body.dark .ev-cf-dot {
+  background: rgba(250, 247, 242, 0.24);
+}
+
+.ev-cf-dot.is-active {
+  width: 26px;
+  background: linear-gradient(90deg, #C9A25D, #E2C184);
+}
+
+@media (max-width: 768px) {
+  .coverflow-stage {
+    height: 468px;
+  }
+
+  .ev-cf-slide {
+    width: calc(100vw - 80px);
+    max-width: 310px;
+  }
+
+  .coverflow-stage--themes {
+    height: 392px;
+  }
+
+  .coverflow-stage--themes .ev-cf-slide {
+    width: min(calc(100% - 44px), 380px);
+    max-width: 100%;
+    height: 344px;
+  }
+
+  .coverflow-stage--themes .ev-event-tile {
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .coverflow-stage--themes .ev-event-tile .ev-event-inside {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .coverflow-stage--themes .ev-event-tile h3 {
+    font-size: 1.38rem;
+  }
+
+  .ev-cf-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    z-index: 30;
+  }
+
+  .ev-cf-prev {
+    left: 4px;
+  }
+
+  .ev-cf-next {
+    right: 4px;
+  }
+}
+
+.ev-cf-slide.is-hovered {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease,
+    filter 0.32s ease;
+}
+
+.ev-cf-slide.is-hovered .ev-card,
+.ev-cf-slide.is-hovered .ev-event-tile {
+  border-color: rgba(201, 162, 93, 0.88);
+  box-shadow:
+    0 34px 72px -10px rgba(22, 38, 32, 0.3),
+    0 0 0 1px rgba(201, 162, 93, 0.48);
+}
+
+body.dark .ev-cf-slide.is-hovered .ev-card,
+body.dark .ev-cf-slide.is-hovered .ev-event-tile {
+  border-color: rgba(217, 187, 134, 0.9);
+  box-shadow:
+    0 36px 76px -10px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(217, 187, 134, 0.52);
+}
+
+/* Thanh thao tác nổi gọn gàng (chỉ còn So sánh cân đối) */
+.ev-card-dock--compact {
+  justify-content: center;
+  left: 50%;
+  right: auto;
+  transform: translate3d(-50%, 10px, 0);
+  width: auto;
+  min-width: 132px;
+}
+
+.ev-card:hover .ev-card-dock--compact,
+.ev-card:focus-within .ev-card-dock--compact {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.ev-card-dock--compact .ev-dock-btn {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   8B. HOVER QUICK-PREVIEW POPOVER (LUXURY EDITORIAL)
+   -------------------------------------------------------------------------- */
+.ev-hover-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 310px;
+  max-width: 360px;
+  width: 348px;
+  z-index: 10900 !important;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(250, 247, 242, 0.96);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(201, 162, 93, 0.5);
+  box-shadow:
+    0 24px 56px -12px rgba(22, 38, 32, 0.24),
+    0 4px 16px rgba(22, 38, 32, 0.08);
+  color: #162620;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-hover-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+body.dark .ev-hover-popover {
+  background: rgba(20, 32, 27, 0.96);
+  border-color: rgba(217, 187, 134, 0.48);
+  box-shadow: 0 28px 60px -10px rgba(0, 0, 0, 0.62);
+  color: #FAF7F2;
+}
+
+.ev-pop-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9A7534;
+  margin-bottom: 0.4rem;
+}
+
+body.dark .ev-pop-eyebrow {
+  color: #E2C184;
+}
+
+.ev-pop-title {
+  font-family: var(--ev-font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.45rem;
+}
+
+.ev-pop-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #55615C;
+  margin: 0 0 0.85rem;
+}
+
+body.dark .ev-pop-desc {
+  color: #C7D1CC;
+}
+
+.ev-pop-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.65rem 0;
+  margin-bottom: 0.75rem;
+  border-top: 1px solid rgba(201, 162, 93, 0.24);
+  border-bottom: 1px solid rgba(201, 162, 93, 0.24);
+}
+
+.ev-pop-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.ev-pop-spec-label {
+  color: #6B7671;
+  font-weight: 500;
+}
+
+body.dark .ev-pop-spec-label {
+  color: #B4C0BA;
+}
+
+.ev-pop-spec-val {
+  font-weight: 600;
+  text-align: right;
+}
+
+.ev-pop-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ev-pop-price {
+  font-family: var(--ev-font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #162620;
+}
+
+body.dark .ev-pop-price {
+  color: #FED392;
+}
+
+.ev-pop-theme-tag {
+  font-size: 0.7rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(201, 162, 93, 0.14);
+  border: 1px solid rgba(201, 162, 93, 0.35);
+  color: #876326;
+  white-space: nowrap;
+}
+
+body.dark .ev-pop-theme-tag {
+  color: #E9CE96;
+}
+
+/* --------------------------------------------------------------------------
+   8C. UNIFIED HOMEPAGE IVORY & RICH AMBIENT THEME BACKDROP SHIFT
+   -------------------------------------------------------------------------- */
+body.on-home,
+body.on-home #main,
+body.on-home .ev-section,
+body.on-home .ev-section-alt,
+body.on-home .ev-stats-wrap,
+body.on-home .ev-scrub-tracks {
+  background-color: #FAF7F2;
+  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms ease;
+}
+
+body.on-home .ev-section-alt {
+  border-top: 0;
+  border-bottom: 0;
+}
+
+body.on-home.dark,
+body.on-home.dark #main,
+body.on-home.dark .ev-section,
+body.on-home.dark .ev-section-alt,
+body.on-home.dark .ev-stats-wrap,
+body.on-home.dark .ev-scrub-tracks {
+  background-color: var(--ev-bg);
+}
+
+.ev-section {
+  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms ease;
+}
+
+/* Lớp phủ gradient toàn màn hình tạo chiều sâu khi đổi chủ đề đậm */
+.ev-theme-backdrop-veil {
+  position: fixed;
+  inset: -2px;
+  width: calc(100vw + 4px);
+  height: calc(100dvh + 4px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-theme-backdrop-veil.is-active {
+  opacity: 1;
+}
+
+/* Khi kích hoạt màu chủ đề đậm: làm trong suốt các section để nền chủ đề phủ liền toàn trang */
+body.theme-hover-active {
+  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms ease;
+}
+
+body.theme-hover-active #main,
+body.theme-hover-active .ev-section,
+body.theme-hover-active .ev-section-alt,
+body.theme-hover-active .ev-stats-wrap,
+body.theme-hover-active .ev-scrub-tracks {
+  background-color: transparent !important;
+  border-color: rgba(226, 195, 139, 0.16) !important;
+  box-shadow: none !important;
+}
+
+/* Tự động đảo tương phản chữ ngoài card sang Kem ngà (#FAF7F2) & Vàng champagne (#E2C38B) */
+body.theme-hover-active .ev-section-head h2,
+body.theme-hover-active .ev-section-head h3,
+body.theme-hover-active .ev-section > .container > .row h2,
+body.theme-hover-active .ev-section > .container > .row h3,
+body.theme-hover-active .ev-stat-item strong,
+body.theme-hover-active .ev-feature-line,
+body.theme-hover-active .ev-scrub-word {
+  color: #FAF7F2 !important;
+  transition: color 380ms ease;
+}
+
+body.theme-hover-active .ev-section-head p,
+body.theme-hover-active .ev-section > .container > .row > div > p,
+body.theme-hover-active .ev-stat-item span {
+  color: rgba(250, 247, 242, 0.84) !important;
+  transition: color 380ms ease;
+}
+
+body.theme-hover-active .ev-section-head .ev-eyebrow,
+body.theme-hover-active .ev-section > .container > .row .ev-eyebrow,
+body.theme-hover-active .ev-feature-arrow,
+body.theme-hover-active .ev-scrub-dot {
+  color: #E2C38B !important;
+  transition: color 380ms ease;
+}
+
+body.theme-hover-active .ev-section-head .ev-btn-outline,
+body.theme-hover-active .ev-section > .container > .row .ev-btn-outline {
+  color: #FAF7F2;
+  border-color: rgba(226, 195, 139, 0.55);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+body.theme-hover-active .ev-tabs .nav-link:not(.active) {
+  color: rgba(250, 247, 242, 0.86);
+  border-color: rgba(226, 195, 139, 0.35);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-hover-active .ev-cf-dot:not(.is-active) {
+  background: rgba(250, 247, 242, 0.34);
+}
+
+/* Giữ nguyên độ sắc nét của chữ bên trong các thẻ sáng màu & làm kính mờ thể loại thấm sắc nền */
+body.theme-hover-active .ev-card,
+body.theme-hover-active .ev-package-card {
+  color: var(--ev-ink);
+}
+
+body.theme-hover-active .ev-category-tile {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(226, 195, 139, 0.32);
+  color: #FAF7F2;
+}
+
+body.theme-hover-active .ev-category-tile:hover,
+body.theme-hover-active .ev-category-tile.active {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(226, 195, 139, 0.72);
+}
+
+.ev-ambient-theme-badge {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.92rem;
+  border-radius: 999px;
+  background: rgba(22, 38, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 195, 139, 0.58);
+  color: #FAF7F2;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 280ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-ambient-theme-badge.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ev-ambient-theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ev-amb-dot, #E2C38B);
+  box-shadow: 0 0 0 3px rgba(226, 195, 139, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   8D. FULL-VIEWPORT 100% FIT TRANSPARENT 3D MYSTERY INVITATION (#voucherGameModal)
+   -------------------------------------------------------------------------- */
+#voucherGameModal {
+  padding: 0 !important;
+  background: rgba(22, 48, 38, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden !important;
+}
+
+#voucherGameModal .modal-dialog {
+  max-width: 100vw;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+}
+
+#voucherGameModal .modal-content {
+  height: 100dvh;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #FAF7F2;
+  overflow: hidden;
+}
+
+#voucherGameModal .modal-header {
+  display: none !important;
+}
+
+#voucherGameModal .modal-body {
+  padding: 0 !important;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-vg-shell {
+  height: 100dvh;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vh, 22px) clamp(16px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5vh, 16px);
+  box-sizing: border-box;
+}
+
+.ev-vg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ev-vg-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #1B1C1A;
+  border: 1px solid #424844;
+  color: #E9C080;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ev-vg-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #424844;
+  background: #1B1C1A;
+  color: #E4E2DE;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.ev-vg-close-btn:hover {
+  border-color: #E9C080;
+  color: #E9C080;
+  transform: scale(1.06);
+}
+
+.ev-vg-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ev-vg-title {
+  font-family: var(--ev-font-serif);
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #FAF7F2;
+  text-shadow: 0 2px 10px rgba(10, 24, 18, 0.65);
+  margin: 0;
+}
+
+.ev-vg-subtitle {
+  font-size: 0.88rem;
+  color: #FAF7F2;
+  text-shadow: 0 2px 10px rgba(10, 24, 18, 0.65);
+  max-width: 580px;
+  margin: 0;
+}
+
+.ev-vg-status-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(22, 38, 32, 0.68);
+  border: 1px solid rgba(201, 162, 93, 0.42);
+  font-size: 0.78rem;
+  color: #FAF7F2;
+  text-shadow: 0 2px 10px rgba(10, 24, 18, 0.65);
+}
+
+.ev-vg-spin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #E9C080;
+  color: #432C00;
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+.ev-vg-divider {
+  width: 1px;
+  height: 14px;
+  background: #424844;
+  display: inline-block;
+}
+
+.ev-vg-stage-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+  border-radius: 0;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ev-vg-stage-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ev-vg-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: transparent !important;
+  cursor: pointer;
+}
+
+.ev-vg-stage-hud {
+  position: relative;
+  z-index: 5;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ev-vg-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(27, 28, 26, 0.86);
+  border: 1px solid #424844;
+  color: #C2C8C3;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.ev-vg-stage-pill.is-gold {
+  color: #E9C080;
+}
+
+.ev-vg-stage-actions {
+  position: relative;
+  z-index: 5;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ev-vg-quick-btn {
+  pointer-events: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #424844;
+  background: rgba(27, 28, 26, 0.88);
+  color: #E4E2DE;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.ev-vg-quick-btn:hover:not(:disabled) {
+  border-color: #E9C080;
+  color: #E9C080;
+}
+
+.ev-vg-quick-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ev-vg-vault-bar {
+  flex-shrink: 0;
+  background: #1B1C1A;
+  border: 1px solid #424844;
+  border-radius: 10px;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.ev-vg-vault-code {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 5px;
+  border: 1px dashed #E9C080;
+  background: #1F201E;
+  color: #E9C080;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.ev-vg-btn-copy {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #424844;
+  background: #1F201E;
+  color: #E4E2DE;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.ev-vg-btn-copy:hover {
+  border-color: #E9C080;
+  color: #E9C080;
+}
+
+.ev-vg-btn-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: #E9C080;
+  color: #432C00;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.ev-vg-btn-apply:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 767.98px) {
+  .ev-vg-divider {
+    display: none;
+  }
+
+  .ev-vg-status-strip {
+    border-radius: 14px;
+    padding: 8px 12px;
+  }
+
+  .ev-vg-subtitle {
+    display: none;
+  }
+
+  .ev-vg-vault-bar {
+    padding: 12px 14px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8E. VERIFIED REVIEW MODAL & STAR RATING SELECTOR
+   -------------------------------------------------------------------------- */
+.ev-star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ev-star-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.1rem 0.2rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: rgba(22, 38, 32, 0.2);
+  cursor: pointer;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+body.dark .ev-star-btn {
+  color: rgba(250, 247, 242, 0.24);
+}
+
+.ev-star-btn.is-selected,
+.ev-star-btn:hover {
+  color: #C9A25D;
+  transform: scale(1.14);
+}
+
+.ev-reviewed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(201, 162, 93, 0.16);
+  border: 1px solid rgba(201, 162, 93, 0.52);
+  color: #8A6424;
+  white-space: nowrap;
+}
+
+body.dark .ev-reviewed-badge {
+  color: #FED392;
+}
+
+.ev-review-item {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(201, 162, 93, 0.22);
+  background: rgba(250, 247, 242, 0.65);
+}
+
+body.dark .ev-review-item {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ev-review-stars {
+  color: #C9A25D;
+  letter-spacing: 0.08em;
+  font-size: 0.92rem;
+}
+
+/* Tự động ẩn toàn bộ cụm nút nổi góc phải khi mở Ngăn kéo Giỏ hàng / Yêu thích / Modal */
+.ev-offcanvas,
+#sideOffcanvas,
+#mobileNavOffcanvas {
+  z-index: 1080 !important;
+}
+
+.offcanvas-backdrop {
+  z-index: 1075 !important;
+}
+
+body.drawer-active #gift-fab.ev-gift-fab,
+body.drawer-active .ev-theme-fab,
+body.drawer-active .ev-back-top,
+body.modal-open #gift-fab.ev-gift-fab,
+body.modal-open .ev-theme-fab,
+body.modal-open .ev-back-top {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0, 12px, 0) !important;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   8F. STUDIO 3D CUSTOM THEME DROPDOWN + LIVE 3D PREVIEW POPUP
+   -------------------------------------------------------------------------- */
+.ev-studio-dd {
+  position: relative;
+  display: inline-block;
+}
+
+.ev-studio-dd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 93, 0.65);
+  background: var(--studio-input-bg, rgba(22, 38, 32, 0.85));
+  color: var(--studio-page-ink, #FAF7F2);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 160ms ease;
+}
+
+.ev-studio-dd-trigger:hover,
+.ev-studio-dd.is-open .ev-studio-dd-trigger {
+  border-color: #E9CE96;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+.ev-studio-dd-caret {
+  font-size: 0.72rem;
+  color: #C9A25D;
+  transition: transform 200ms ease;
+}
+
+.ev-studio-dd.is-open .ev-studio-dd-caret {
+  transform: rotate(180deg);
+}
+
+.ev-studio-dd-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 248px;
+  max-height: 340px;
+  overflow-y: auto;
+  z-index: 1060;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(20, 32, 27, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 162, 93, 0.48);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.ev-studio-dd.is-open .ev-studio-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ev-studio-dd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #FAF7F2;
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ev-studio-dd-item:hover,
+.ev-studio-dd-item.is-hovered {
+  background: rgba(201, 162, 93, 0.24);
+  color: #FED392;
+}
+
+.ev-studio-dd-item.is-active {
+  background: rgba(201, 162, 93, 0.32);
+  color: #FED392;
+  font-weight: 600;
+}
+
+.ev-studio-dd-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ev-studio-dd-swatches i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Popup xem trước Model 3D nằm gọn bên cạnh dropdown */
+.ev-studio-theme-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 304px;
+  max-width: calc(100vw - 24px);
+  z-index: 1065;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(18, 30, 25, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 162, 93, 0.55);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48);
+  color: #FAF7F2;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.ev-studio-theme-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.ev-studio-preview-stage {
+  position: relative;
+  width: 100%;
+  height: 164px;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 93, 0.3);
+  margin-bottom: 10px;
+  background: #13221c;
+}
+
+.ev-studio-preview-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ev-studio-preview-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 31, 25, 0.78);
+  border: 1px solid rgba(201, 162, 93, 0.5);
+  color: #FED392;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ev-studio-preview-title {
+  font-family: var(--ev-font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #FAF7F2;
+  margin: 0 0 4px;
+}
+
+.ev-studio-preview-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(250, 247, 242, 0.78);
+  margin: 0 0 8px;
+}
+
+.ev-studio-preview-palette {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  color: #E9CE96;
+  margin-bottom: 8px;
+}
+
+.ev-studio-preview-palette span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ev-studio-preview-palette i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.ev-studio-preview-props {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ev-studio-preview-props span {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(201, 162, 93, 0.16);
+  border: 1px solid rgba(201, 162, 93, 0.34);
+  color: #FAF7F2;
+}
+
+/* Bố cục 3 cột Studio 3D chống tràn khung cột Thuộc tính bên phải */
+.ev-studio-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) minmax(300px, 324px);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.ev-studio-col-left,
+.ev-studio-col-center,
+.ev-studio-col-right {
+  min-width: 0;
+}
+
+.ev-studio-props-panel {
+  min-width: 300px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.ev-studio-props-panel label,
+.ev-studio-props-panel span,
+.ev-studio-props-panel p,
+.ev-studio-props-panel h3 {
+  white-space: normal;
+  word-break: break-word;
+}
+
+@media (max-width: 1199.98px) {
+  .ev-studio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-studio-props-panel {
+    min-width: 0;
+  }
+}
+
+/* Thanh cuộn mảnh màu vàng champagne cho danh sách Chủ đề */
+.ev-studio-dd-menu {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 162, 93, 0.7) rgba(15, 26, 22, 0.65);
+}
+
+.ev-studio-dd-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ev-studio-dd-menu::-webkit-scrollbar-track {
+  background: rgba(15, 26, 22, 0.65);
+  border-radius: 999px;
+}
+
+.ev-studio-dd-menu::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 93, 0.72);
+  border-radius: 999px;
+}
+
+.ev-studio-dd-menu::-webkit-scrollbar-thumb:hover {
+  background: #E9CE96;
+}
+
+/* ==========================================================================
+   8D. TRANG BỘ SƯU TẬP SỰ KIỆN — LOOKBOOK 3:4 & ĐÁNH GIÁ NGANG (STITCH ATELIER)
+   ========================================================================== */
+.ev-events-hero {
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-events-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--ev-muted);
+  margin-bottom: 0.85rem;
+}
+
+.ev-events-breadcrumb a {
+  color: var(--ev-muted);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.ev-events-breadcrumb a:hover {
+  color: var(--ev-accent);
+}
+
+.ev-events-title {
+  font-family: var(--ev-serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ev-ink);
+  margin: 0 0 0.6rem;
+}
+
+.ev-events-subtitle {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ev-muted);
+  max-width: 600px;
+  margin: 0;
+}
+
+.ev-theme-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ev-theme-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--ev-border-strong, rgba(24, 40, 34, 0.18));
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ev-ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.ev-theme-filter-btn:hover {
+  border-color: rgba(201, 162, 93, 0.72);
+  background: rgba(255, 255, 255, 0.75);
+  transform: translateY(-1px);
+}
+
+.ev-theme-filter-btn.is-active {
+  background: #00130C;
+  border-color: #00130C;
+  color: #FAF7F2;
+  box-shadow: 0 8px 20px rgba(0, 19, 12, 0.18);
+}
+
+[data-bs-theme="dark"] .ev-theme-filter-btn {
+  background: rgba(31, 32, 30, 0.72);
+  border-color: rgba(201, 162, 93, 0.28);
+  color: #E4E2DE;
+}
+
+[data-bs-theme="dark"] .ev-theme-filter-btn:hover {
+  background: rgba(42, 42, 40, 0.92);
+  border-color: rgba(233, 192, 128, 0.65);
+}
+
+[data-bs-theme="dark"] .ev-theme-filter-btn.is-active {
+  background: #E9C080;
+  border-color: #E9C080;
+  color: #131412;
+}
+
+body.theme-hover-active .ev-events-title,
+body.theme-hover-active .ev-events-reviews-title {
+  color: #FAF7F2;
+}
+
+body.theme-hover-active .ev-events-subtitle,
+body.theme-hover-active .ev-events-breadcrumb,
+body.theme-hover-active .ev-events-breadcrumb a {
+  color: rgba(250, 247, 242, 0.82);
+}
+
+body.theme-hover-active .ev-theme-filter-btn:not(.is-active) {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(250, 247, 242, 0.28);
+  color: #FAF7F2;
+}
+
+/* Thẻ dọc Lookbook tỷ lệ 3:4 */
+.ev-lookbook-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ev-border);
+  background: #00130C;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  isolation: isolate;
+  box-shadow: 0 12px 32px rgba(22, 38, 32, 0.08);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease, border-color 320ms ease;
+}
+
+.ev-lookbook-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: rgba(201, 162, 93, 0.68);
+  box-shadow: 0 26px 56px rgba(0, 19, 12, 0.26);
+}
+
+.ev-lookbook-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 560ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ev-lookbook-card:hover .ev-lookbook-media {
+  transform: scale(1.06);
+}
+
+.ev-lookbook-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 19, 12, 0.94) 0%,
+    rgba(0, 19, 12, 0.56) 44%,
+    rgba(0, 19, 12, 0.12) 78%,
+    rgba(0, 19, 12, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.ev-lookbook-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 19, 12, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(254, 211, 146, 0.35);
+  color: #FED392;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ev-lookbook-body {
+  position: relative;
+  z-index: 2;
+  padding: 1.5rem 1.4rem 1.45rem;
+  color: #FAF7F2;
+}
+
+.ev-lookbook-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FED392;
+  margin-bottom: 0.4rem;
+}
+
+.ev-lookbook-title {
+  font-family: var(--ev-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin: 0 0 0.5rem;
+}
+
+.ev-lookbook-desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: rgba(250, 247, 242, 0.84);
+  margin: 0 0 1.15rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ev-lookbook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ev-lookbook-actions .ev-btn-glass {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.ev-lookbook-actions .ev-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: rgba(254, 211, 146, 0.75);
+  color: #FFFFFF;
+}
+
+/* Khu vực Đánh giá thực tế dạng hàng ngang */
+.ev-events-reviews {
+  padding: 3.5rem 0 4.5rem;
+  border-top: 1px solid var(--ev-border);
+}
+
+.ev-events-reviews-title {
+  font-family: var(--ev-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--ev-ink);
+  margin: 0;
+}
+
+.ev-rating-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--ev-surface-card, #FFFFFF);
+  border: 1px solid var(--ev-border-strong, rgba(24, 40, 34, 0.16));
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ev-ink);
+  white-space: nowrap;
+}
+
+.ev-rating-summary-pill .ev-star {
+  color: #C9A25D;
+}
+
+.ev-review-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 14px;
+  background: var(--ev-surface-card, #FFFFFF);
+  border: 1px solid var(--ev-border);
+  box-shadow: 0 8px 24px rgba(22, 38, 32, 0.04);
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.ev-review-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 162, 93, 0.55);
+  box-shadow: 0 16px 36px rgba(22, 38, 32, 0.09);
+}
+
+@media (min-width: 768px) {
+  .ev-review-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem;
+  }
+}
+
+.ev-review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 210px;
+  flex-shrink: 0;
+}
+
+.ev-review-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #132920;
+  border: 1px solid rgba(201, 162, 93, 0.55);
+  color: #FED392;
+  font-family: var(--ev-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ev-review-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ev-ink);
+  line-height: 1.25;
+}
+
+.ev-review-city {
+  font-size: 0.78rem;
+  color: var(--ev-muted);
+}
+
+.ev-review-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ev-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.ev-review-stars {
+  color: #C9A25D;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+}
+
+.ev-review-theme-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ev-accent);
+}
+
+.ev-review-quote {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ev-ink);
+  margin: 0;
+}
+
+.ev-review-cta {
+  flex-shrink: 0;
+}
+
+[data-bs-theme="dark"] .ev-review-row,
+[data-bs-theme="dark"] .ev-rating-summary-pill {
+  background: rgba(31, 32, 30, 0.88);
+  border-color: rgba(201, 162, 93, 0.24);
+}
+
+/* ==========================================================================
+   8E. EVENTORA STUDIO — LIÊN KẾT TƯƠNG TÁC & BẢN ĐỒ GOOGLE MAPS
+   ========================================================================== */
+.ev-contact-studio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ev-contact-studio-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.92rem;
+}
+
+.ev-contact-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+}
+
+.ev-contact-link {
+  color: var(--ev-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
+  display: inline;
+  width: fit-content;
+}
+
+.ev-contact-link:hover,
+.ev-contact-link:focus-visible {
+  color: #C9A25D;
+  border-bottom-color: rgba(201, 162, 93, 0.85);
+}
+
+.ev-footer-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  line-height: 1.6;
+}
+
+.ev-contact-sep {
+  opacity: 0.55;
+}
+
+.ev-footer .ev-contact-link-footer {
+  display: inline;
+  margin-bottom: 0;
+  color: rgba(250, 247, 242, 0.88);
+  border-bottom: 1px solid rgba(201, 162, 93, 0.25);
+}
+
+.ev-footer .ev-contact-link-footer:hover,
+.ev-footer .ev-contact-link-footer:focus-visible {
+  color: #FED392;
+  border-bottom-color: #C9A25D;
+}
+
+.ev-contact-map-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 93, 0.38);
+  background: var(--ev-surface-soft, #F2EDE4);
+  box-shadow: 0 10px 28px rgba(22, 38, 32, 0.08);
+}
+
+.ev-contact-map-frame {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: 13px;
+}
+
+[data-bs-theme="dark"] .ev-contact-map-wrap {
+  background: #13211B;
+  border-color: rgba(201, 162, 93, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+[data-bs-theme="dark"] .ev-contact-map-frame {
+  filter: brightness(0.88) contrast(1.04) saturate(0.92);
+}
+
+/* ==========================================================================
+   8F. ADMIN DASHBOARD — THỐNG KÊ KPI & BIỂU ĐỒ CHART.JS LUXURY EDITORIAL
+   ========================================================================== */
+.ev-admin-kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid rgba(201, 162, 93, 0.55);
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.ev-admin-kpi-card:hover {
+  transform: translateY(-2px);
+  border-top-color: #C9A25D;
+  box-shadow: 0 14px 30px rgba(22, 38, 32, 0.09);
+}
+
+.ev-admin-kpi-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ev-muted);
+  margin-bottom: 0.35rem;
+}
+
+.ev-admin-kpi-value {
+  display: block;
+  font-family: var(--ev-serif);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ev-ink);
+}
+
+.ev-admin-kpi-sub {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.76rem;
+  color: var(--ev-muted);
+}
+
+.ev-admin-chart-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ev-admin-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ev-admin-chart-title {
+  font-family: var(--ev-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ev-ink);
+  margin: 0;
+}
+
+.ev-admin-chart-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #9E7B42;
+  background: rgba(201, 162, 93, 0.14);
+  border: 1px solid rgba(201, 162, 93, 0.32);
+}
+
+[data-bs-theme="dark"] .ev-admin-chart-badge {
+  color: #FED392;
+  background: rgba(201, 162, 93, 0.18);
+}
+
+.ev-admin-chart-box {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+
+.ev-admin-chart-box-sm {
+  height: 255px;
+}
+
+.ev-admin-chart-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px dashed rgba(201, 162, 93, 0.45);
+  color: var(--ev-muted);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   8G. MOBILE TOUCH & RESPONSIVE FIXES (SO SÁNH, POPOVER, SO SÁNH BAR + FABS)
+   ========================================================================== */
+.ev-card .ev-dock-btn,
+.ev-card [data-act^="compare:"],
+.ev-cf-slide.is-center .ev-dock-btn,
+.ev-cf-slide.is-center [data-act^="compare:"] {
+  pointer-events: auto;
+  position: relative;
+  z-index: 15;
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  /* Tắt hoàn toàn hộp thoại Xem nhanh trên thiết bị cảm ứng / Mobile */
+  .ev-hover-popover,
+  #ev-hover-popover {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Hiển thị rõ và tăng vùng chạm nút "So sánh" trên thẻ sản phẩm ở Mobile */
+  .ev-card-dock {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 15;
+  }
+
+  .ev-card-dock--compact {
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+
+  .ev-card-dock .ev-dock-btn,
+  .ev-card [data-act^="compare:"] {
+    min-height: 36px;
+    padding: 0.46rem 1rem;
+    font-size: 0.82rem;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 15;
+  }
+
+  .ev-cf-slide:not(.is-center) .ev-card-dock,
+  .ev-cf-slide:not(.is-center) .ev-dock-btn {
+    pointer-events: none !important;
+  }
+}
+
+/* Đẩy cụm nút nổi góc phải lên cao khi Thanh So Sánh mở trên Mobile */
+@media (max-width: 768px) {
+  body.has-compare-bar #theme-fab {
+    bottom: 92px !important;
+  }
+
+  body.has-compare-bar #gift-fab.ev-gift-fab {
+    bottom: 150px !important;
+  }
+
+  body.has-compare-bar #top,
+  body.has-compare-bar .ev-back-top {
+    bottom: 206px !important;
+  }
+}
+
+/* ==========================================================================
+   8H. VÍ ƯU ĐÃI (MULTI-VOUCHER WALLET GRID — LUXURY EDITORIAL)
+   ========================================================================== */
+.ev-voucher-wallet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .ev-voucher-wallet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ev-wallet-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 162, 93, 0.34);
+  background: var(--ev-surface-soft, rgba(250, 247, 242, 0.72));
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.ev-wallet-card:hover:not(.is-used) {
+  transform: translateY(-2px);
+  border-color: rgba(201, 162, 93, 0.72);
+  box-shadow: 0 12px 28px rgba(22, 38, 32, 0.08);
+}
+
+.ev-wallet-card.is-used {
+  opacity: 0.64;
+  border-color: var(--ev-border);
+  background: rgba(120, 128, 124, 0.06);
+}
+
+.ev-wallet-card.is-used .ev-voucher-code-box {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.ev-wallet-card .ev-voucher-code-box {
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(201, 162, 93, 0.72);
+  background: rgba(201, 162, 93, 0.08);
+  font-family: 'Spline Sans Mono', ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ev-ink);
+}
+
+.ev-voucher-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ev-voucher-status-pill.is-available {
+  background: rgba(22, 38, 32, 0.1);
+  color: #162620;
+  border: 1px solid rgba(201, 162, 93, 0.45);
+}
+
+.ev-voucher-status-pill.is-used {
+  background: rgba(114, 121, 116, 0.16);
+  color: var(--ev-muted);
+  border: 1px solid rgba(114, 121, 116, 0.25);
+}
+
+[data-bs-theme="dark"] .ev-wallet-card {
+  background: rgba(25, 39, 33, 0.78);
+  border-color: rgba(201, 162, 93, 0.36);
+}
+
+[data-bs-theme="dark"] .ev-voucher-status-pill.is-available {
+  background: rgba(201, 162, 93, 0.2);
+  color: #FED392;
+}
+
+/* ==========================================================================
+   8I. CINEMATIC WELCOME INTRO (PRELOADER — LUXURY EDITORIAL)
+   ========================================================================== */
+.ev-intro {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 12000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1E352C 0%, #111F1A 100%);
+  color: #FAF7F2;
+  will-change: transform, opacity;
+}
+
+.ev-intro.is-active {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ev-intro.is-leaving {
+  display: flex;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.75s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.65s ease;
+}
+
+.ev-intro.is-done {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+.ev-intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  z-index: 1;
+}
+
+.ev-intro.has-video .ev-intro-video {
+  display: block;
+}
+
+.ev-intro.has-video .ev-intro-center,
+.ev-intro.has-video .ev-intro-dust {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ev-intro-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  max-width: 92vw;
+}
+
+.ev-intro-emblem {
+  margin-bottom: 1.1rem;
+  opacity: 0;
+  transform: scale(0.82);
+  filter: drop-shadow(0 0 18px rgba(201, 162, 93, 0.42));
+}
+
+.ev-intro.is-active .ev-intro-emblem {
+  animation: evIntroEmblemIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.ev-intro-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(233, 192, 128, 0.86);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.ev-intro.is-active .ev-intro-eyebrow {
+  animation: evIntroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+}
+
+.ev-intro-title-mask {
+  overflow: hidden;
+  padding: 0.15rem 0.25rem;
+  margin-bottom: 1.65rem;
+}
+
+.ev-intro-title {
+  margin: 0;
+  font-family: var(--ev-serif);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.05;
+  color: #FAF7F2;
+  transform: translateY(115%);
+  opacity: 0;
+}
+
+.ev-intro.is-active .ev-intro-title {
+  animation: evIntroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.ev-intro-plus {
+  color: #C9A25D;
+  font-weight: 400;
+}
+
+.ev-intro-progress-track {
+  width: min(260px, 68vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.14);
+  overflow: hidden;
+}
+
+.ev-intro-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9E7B42 0%, #FED392 55%, #C9A25D 100%);
+  box-shadow: 0 0 12px rgba(201, 162, 93, 0.65);
+}
+
+.ev-intro.is-active .ev-intro-progress-fill {
+  animation: evIntroProgress 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.ev-intro-skip {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 4;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 93, 0.48);
+  background: rgba(17, 31, 26, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #E9C080;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.ev-intro-skip:hover {
+  background: rgba(201, 162, 93, 0.22);
+  border-color: #FED392;
+  color: #FAF7F2;
+  transform: translateY(-1px);
+}
+
+/* Hạt bụi ánh sáng vàng champagne bay lơ lửng */
+.ev-intro-dust {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ev-intro-dust span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FED392 0%, rgba(201, 162, 93, 0) 72%);
+  opacity: 0;
+  animation: evIntroDustFloat 4.2s ease-in-out infinite;
+}
+
+.ev-intro-dust span:nth-child(1) { left: 14%; top: 76%; animation-delay: 0s; width: 5px; height: 5px; }
+.ev-intro-dust span:nth-child(2) { left: 26%; top: 30%; animation-delay: 0.6s; }
+.ev-intro-dust span:nth-child(3) { left: 38%; top: 82%; animation-delay: 1.1s; width: 6px; height: 6px; }
+.ev-intro-dust span:nth-child(4) { left: 49%; top: 22%; animation-delay: 0.3s; }
+.ev-intro-dust span:nth-child(5) { left: 62%; top: 74%; animation-delay: 1.5s; width: 5px; height: 5px; }
+.ev-intro-dust span:nth-child(6) { left: 74%; top: 34%; animation-delay: 0.8s; }
+.ev-intro-dust span:nth-child(7) { left: 85%; top: 68%; animation-delay: 1.8s; width: 5px; height: 5px; }
+.ev-intro-dust span:nth-child(8) { left: 20%; top: 52%; animation-delay: 1.3s; }
+.ev-intro-dust span:nth-child(9) { left: 80%; top: 24%; animation-delay: 0.4s; width: 4px; height: 4px; }
+.ev-intro-dust span:nth-child(10) { left: 54%; top: 86%; animation-delay: 2.1s; }
+
+@keyframes evIntroEmblemIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes evIntroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes evIntroRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes evIntroProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes evIntroDustFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.7);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.2);
+  }
+}
+
+.ev-footer-replay-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: rgba(233, 192, 128, 0.88);
+  font-size: inherit;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(201, 162, 93, 0.35);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.ev-footer-replay-btn:hover {
+  color: #FED392;
+  border-bottom-color: #FED392;
+}
+
+/* ==========================================================================
+   8J. AUTH SPLIT-SCREEN 3D PERSPECTIVE ESCALATOR / DEPTH CONVEYOR
+   ========================================================================== */
+.ev-auth-visual {
+  background: radial-gradient(circle at 68% 62%, #1D352C 0%, #101E18 75%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ev-auth-esc-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ev-auth-esc-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    transform 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 1.2s ease,
+    box-shadow 1.2s ease;
+}
+
+.ev-auth-esc-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Trạng thái chờ ẩn phía xa để chuẩn bị xuất hiện vào tầng Next */
+.ev-auth-esc-layer.is-idle {
+  transition: none;
+  transform: translate3d(42%, 26%, -520px) scale(0.45) rotateY(-16deg);
+  opacity: 0;
+  z-index: 0;
+}
+
+/* Tầng chờ ở xa (Next / Preview): nhỏ gọn ở góc phối cảnh phải dưới */
+.ev-auth-esc-layer.is-next {
+  transform: translate3d(28%, 18%, -380px) scale(0.58) rotateY(-12deg);
+  opacity: 0.45;
+  z-index: 1;
+  border-radius: 16px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.45);
+}
+
+/* Tầng cuốn tiến lên chính diện (Active): tiến thẳng lại gần & nở tràn khung */
+.ev-auth-esc-layer.is-active {
+  transform: translate3d(0, 0, 0) scale(1.03) rotateY(0deg);
+  opacity: 1;
+  z-index: 3;
+  border-radius: 0px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Tầng thoát ra ngoài (Exit): trượt nhẹ sang trái, lùi sâu và mờ dần */
+.ev-auth-esc-layer.is-exit {
+  transform: translate3d(-24%, -6%, -120px) scale(0.92) rotateY(8deg);
+  opacity: 0;
+  z-index: 2;
+  border-radius: 16px;
+}
+
+.ev-auth-visual::after {
+  z-index: 10;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 38, 32, 0.3) 0%,
+    rgba(22, 38, 32, 0.12) 45%,
+    rgba(16, 30, 24, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.ev-auth-visual-top,
+.ev-auth-visual-copy {
+  position: relative;
+  z-index: 12;
+}
+
+.ev-auth-visual-copy h1,
+.ev-auth-visual-copy p {
+  text-shadow: 0 2px 14px rgba(0, 15, 10, 0.55);
+}
+
+@media (max-width: 768px) {
+  .ev-auth-visual {
+    min-height: 240px;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   8K. HOMEPAGE 3D SCROLLYTELLING CAMERA JOURNEY (CARTIER / EDITORIAL LUXURY)
+   ========================================================================== */
+.ev-scrolly-section {
+  position: relative;
+  height: 360vh;
+  width: 100%;
+  background: #162620;
+  color: #FAF7F2;
+  isolation: isolate;
+}
+
+.ev-scrolly-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #1E352C 0%, #162620 65%, #0E1B16 100%);
+}
+
+.ev-scrolly-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.ev-scrolly-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(22, 38, 32, 0.08) 0%, rgba(14, 27, 22, 0.56) 100%),
+    linear-gradient(180deg, rgba(14, 27, 22, 0.48) 0%, rgba(22, 38, 32, 0.14) 38%, rgba(14, 27, 22, 0.72) 100%);
+}
+
+.ev-scrolly-stage-ui {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(3rem, 7vh, 5.5rem);
+}
+
+.ev-scrolly-acts {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+}
+
+.ev-scrolly-act {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 720px;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  pointer-events: none;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-scrolly-act.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.ev-scrolly-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #E9C080;
+  margin-bottom: 0.7rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.ev-scrolly-title {
+  font-family: var(--ev-serif);
+  font-size: clamp(1.85rem, 4vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #FAF7F2;
+  margin: 0 0 0.85rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.52);
+}
+
+.ev-scrolly-desc {
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  line-height: 1.62;
+  color: rgba(250, 247, 242, 0.86);
+  max-width: 560px;
+  margin: 0 0 1.25rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.ev-scrolly-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 192, 128, 0.88);
+}
+
+.ev-scrolly-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C9A25D;
+  animation: evScrollyPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes evScrollyPulse {
+  0%, 100% { opacity: 0.35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(4px); }
+}
+
+/* Thanh chỉ báo tiến trình dọc mép phải (01 / 04 → 04 / 04) */
+.ev-scrolly-rail {
+  position: absolute;
+  right: clamp(16px, 3vw, 36px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.ev-scrolly-counter {
+  font-family: 'Spline Sans Mono', ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #FED392;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+.ev-scrolly-track {
+  position: relative;
+  width: 2px;
+  height: 140px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.2);
+  overflow: hidden;
+}
+
+.ev-scrolly-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FED392 0%, #C9A25D 100%);
+  box-shadow: 0 0 10px rgba(201, 162, 93, 0.75);
+}
+
+.ev-scrolly-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ev-scrolly-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid rgba(233, 192, 128, 0.55);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.ev-scrolly-dot.is-active {
+  background: #C9A25D;
+  border-color: #FED392;
+  transform: scale(1.35);
+}
+
+/* Parallax mượt cho các khối hình ảnh Editorial bên dưới Trang chủ */
+.ev-parallax-frame {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.ev-parallax-media {
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.06);
+  transition: transform 80ms linear;
+}
+
+@media (max-width: 768px) {
+  .ev-scrolly-section {
+    height: 290vh;
+  }
+
+  .ev-scrolly-rail {
+    right: 12px;
+    gap: 0.5rem;
+  }
+
+  .ev-scrolly-track {
+    height: 92px;
+  }
+
+  .ev-scrolly-stage-ui {
+    padding-bottom: 2.75rem;
+    padding-right: 2.4rem;
+  }
+}
+
+/* ==========================================================================
+   8L. LUXURY EDITORIAL HAIRLINE BORDERS (VIỀN SIÊU MẢNH CHUẨN RETINA)
+   ========================================================================== */
+:root {
+  --border-hairline: 1px solid rgba(201, 162, 93, 0.34);
+  --border-hairline-subtle: 1px solid rgba(22, 38, 32, 0.11);
+  --hairline-line-color: rgba(201, 162, 93, 0.36);
+}
+
+[data-bs-theme="dark"],
+body.dark {
+  --border-hairline: 1px solid rgba(233, 192, 128, 0.3);
+  --border-hairline-subtle: 1px solid rgba(250, 247, 242, 0.12);
+  --hairline-line-color: rgba(233, 192, 128, 0.32);
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  :root {
+    --border-hairline: 0.5px solid rgba(201, 162, 93, 0.38);
+    --border-hairline-subtle: 0.5px solid rgba(22, 38, 32, 0.14);
+  }
+
+  [data-bs-theme="dark"],
+  body.dark {
+    --border-hairline: 0.5px solid rgba(233, 192, 128, 0.34);
+    --border-hairline-subtle: 0.5px solid rgba(250, 247, 242, 0.16);
+  }
+}
+
+/* Lớp tiện ích đường kẻ phân chia nửa pixel chuẩn Retina */
+.hairline-divider {
+  position: relative;
+}
+
+.hairline-divider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--hairline-line-color);
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+/* 1. Header, Footer & Phân cách mục Trang chủ */
+.site-header {
+  border-bottom: var(--border-hairline) !important;
+}
+
+.ev-footer {
+  border-top: var(--border-hairline);
+}
+
+.ev-footer-bottom {
+  border-top: var(--border-hairline) !important;
+}
+
+.ev-stats-wrap,
+.ev-events-hero,
+.ev-events-reviews {
+  border-top: var(--border-hairline-subtle);
+  border-bottom: var(--border-hairline-subtle);
+}
+
+/* 2. Thẻ Sản phẩm, Thẻ Chủ đề, Bảng So sánh & Ví ưu đãi */
+.ev-card,
+.ev-lookbook-card,
+.ev-event-tile,
+.ev-wallet-card,
+.ev-review-row,
+.ev-package-card {
+  border: var(--border-hairline-subtle);
+}
+
+.ev-card:hover,
+.ev-lookbook-card:hover,
+.ev-event-tile:hover,
+.ev-wallet-card:hover:not(.is-used),
+.ev-review-row:hover {
+  border-color: rgba(201, 162, 93, 0.62);
+}
+
+.ev-compare-table th,
+.ev-compare-table td {
+  border-color: rgba(201, 162, 93, 0.24) !important;
+}
+
+/* 3. Khung Thanh toán VietQR, Bảng Thống kê Admin & Bảng Thuộc tính Studio 3D */
+.ev-panel,
+.ev-admin-kpi-card,
+.ev-admin-chart-card,
+.ev-studio-panel,
+.ev-studio-props-panel,
+.ev-studio-dd-menu {
+  border: var(--border-hairline-subtle);
+}
+
+.ev-summary-line,
+.ev-table > :not(caption) > * > * {
+  border-bottom: var(--border-hairline-subtle);
+}
+
+.ev-admin-kpi-card {
+  border-top: var(--border-hairline);
+}
+
+.ev-studio-props-panel,
+.ev-studio-dd-menu {
+  border: var(--border-hairline);
+}
+
+/* ==========================================================================
+   8M. FLOATING GLASSY SIDEBAR V5 (FROSTED LIQUID GLASS NAVIGATION)
+   ========================================================================== */
+.ev-glass-sidebar {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1200 !important;
+  pointer-events: auto !important;
+  width: 64px;
+  max-height: calc(100dvh - 32px);
+  border-radius: 28px;
+  padding: 12px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(22, 38, 32, 0.58);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 0.5px solid rgba(201, 162, 93, 0.42);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #FAF7F2;
+  transition:
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms ease,
+    border-color 280ms ease,
+    opacity 220ms ease;
+}
+
+.ev-glass-sidebar.is-expanded {
+  width: 260px;
+  padding: 14px 12px;
+}
+
+.ev-glass-sidebar.is-pinned .ev-sb-toggle {
+  background: #C9A25D;
+  color: #162620;
+}
+
+[data-bs-theme="dark"] .ev-glass-sidebar,
+body.dark .ev-glass-sidebar {
+  background: rgba(14, 24, 20, 0.72);
+  border-color: rgba(233, 192, 128, 0.46);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+body.on-auth .ev-glass-sidebar,
+body.drawer-active .ev-glass-sidebar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Nút mở rộng / thu gọn ở mép phải trên cùng */
+.ev-sb-toggle {
+  position: absolute;
+  top: 18px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0.5px solid rgba(201, 162, 93, 0.68);
+  background: #162620;
+  color: #FED392;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+  transition: transform 220ms ease, background-color 180ms ease, color 180ms ease;
+  z-index: 5;
+}
+
+.ev-sb-toggle:hover {
+  background: #C9A25D;
+  color: #162620;
+  transform: scale(1.08);
+}
+
+.ev-sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 5px;
+  text-decoration: none;
+  color: #FAF7F2;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ev-sb-logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(201, 162, 93, 0.28), rgba(201, 162, 93, 0.08));
+  border: 0.5px solid rgba(201, 162, 93, 0.55);
+  color: #FED392;
+  font-family: var(--ev-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ev-sb-brand-text {
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.ev-glass-sidebar.is-expanded .ev-sb-brand-text {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ev-sb-brand-name {
+  display: block;
+  font-family: var(--ev-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  color: #FAF7F2;
+}
+
+.ev-sb-brand-sub {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(233, 192, 128, 0.82);
+}
+
+.ev-sb-search-btn {
+  width: 100%;
+  height: 38px;
+  border-radius: 13px;
+  border: 0.5px solid rgba(250, 247, 242, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(250, 247, 242, 0.88);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ev-sb-search-btn:hover {
+  background: rgba(201, 162, 93, 0.18);
+  border-color: rgba(201, 162, 93, 0.55);
+}
+
+/* Danh sách điều hướng + Viên nang kính trượt theo chuột */
+.ev-sb-scroll {
+  overflow-y: auto;
+  overflow-x: visible;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ev-sb-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.ev-sb-nav-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ev-sb-pill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(201, 162, 93, 0.28), rgba(254, 211, 146, 0.12));
+  border: 0.5px solid rgba(201, 162, 93, 0.48);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms ease,
+    opacity 180ms ease;
+}
+
+.ev-sb-pill.is-visible {
+  opacity: 1;
+}
+
+.ev-sb-item {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(250, 247, 242, 0.84);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+.ev-sb-item:hover,
+.ev-sb-item.is-active {
+  color: #FED392;
+}
+
+.ev-sb-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.ev-sb-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.ev-glass-sidebar.is-expanded .ev-sb-label {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ev-sb-badge {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #C9A25D;
+  color: #162620;
+  font-size: 0.64rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ev-sb-section-label {
+  display: none;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 192, 128, 0.65);
+  padding: 8px 11px 3px;
+  white-space: nowrap;
+}
+
+.ev-glass-sidebar.is-expanded .ev-sb-section-label {
+  display: block;
+}
+
+.ev-sb-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(201, 162, 93, 0.22);
+  transform: scaleY(0.5);
+  flex-shrink: 0;
+}
+
+/* Tooltip kính mờ khi rê chuột ở chế độ Thu gọn */
+.ev-sb-tooltip {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgba(20, 34, 28, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 0.5px solid rgba(201, 162, 93, 0.52);
+  color: #FAF7F2;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+  z-index: 20;
+}
+
+.ev-glass-sidebar:not(.is-expanded) .ev-sb-item:hover .ev-sb-tooltip,
+.ev-glass-sidebar:not(.is-expanded) .ev-sb-search-btn:hover .ev-sb-tooltip,
+.ev-glass-sidebar:not(.is-expanded) .ev-sb-account-btn:hover .ev-sb-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.ev-glass-sidebar.is-expanded .ev-sb-tooltip {
+  display: none;
+}
+
+/* Đáy sidebar: Công tắc Sáng/Tối & Thẻ Tài khoản */
+.ev-sb-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ev-sb-account-btn {
+  position: relative;
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 14px;
+  border: 0.5px solid rgba(201, 162, 93, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FAF7F2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ev-sb-account-btn:hover {
+  background: rgba(201, 162, 93, 0.18);
+  border-color: rgba(201, 162, 93, 0.6);
+}
+
+.ev-sb-avatar {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(201, 162, 93, 0.25);
+  border: 1px solid rgba(254, 211, 146, 0.65);
+  color: #FED392;
+  font-family: var(--ev-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ev-sb-online-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34D399;
+  border: 1.5px solid #162620;
+}
+
+/* Desktop: Chừa lề trái gọn cho Floating Sidebar, ẩn thanh header trên cùng trùng lặp */
+@media (min-width: 769px) {
+  body:not(.on-auth) .ev-topline,
+  body:not(.on-auth) #header {
+    display: none !important;
+  }
+
+  body:not(.on-auth) #main,
+  body:not(.on-auth) #footer {
+    padding-left: 88px;
+    transition: padding-left 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.on-home #main {
+    padding-left: 0;
+  }
+
+  body.on-home #main > section:not(.ev-scrolly-section),
+  body.on-home #footer {
+    padding-left: 88px;
+  }
+}
+
+/* Mobile (<= 768px): Ẩn sidebar nổi, dùng thanh điều hướng di động chuẩn Bootstrap */
+@media (max-width: 768px) {
+  .ev-glass-sidebar {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   8N. MORPHING PILL SUB-MENU (DESKTOP) & SMOOTH ACCORDION (MOBILE)
+   ========================================================================== */
+.ev-sb-submenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 244px;
+  z-index: 1250 !important;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(20, 35, 29, 0.76);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 0.5px solid rgba(201, 162, 93, 0.48);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #FAF7F2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: left var(--sb-origin-y, 50%);
+  transform: scale(0.88) translate3d(-10px, 0, 0);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.26s ease;
+}
+
+.ev-sb-submenu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+[data-bs-theme="dark"] .ev-sb-submenu,
+body.dark .ev-sb-submenu {
+  background: rgba(13, 23, 19, 0.86);
+  border-color: rgba(233, 192, 128, 0.5);
+}
+
+.ev-sb-sub-head {
+  padding: 4px 10px 8px;
+  margin-bottom: 4px;
+  border-bottom: 0.5px solid rgba(201, 162, 93, 0.24);
+}
+
+.ev-sb-sub-eyebrow {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(233, 192, 128, 0.78);
+}
+
+.ev-sb-sub-title {
+  display: block;
+  font-family: var(--ev-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #FAF7F2;
+  line-height: 1.25;
+}
+
+.ev-sb-sub-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ev-sb-sub-pill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(201, 162, 93, 0.28), rgba(254, 211, 146, 0.12));
+  border: 0.5px solid rgba(201, 162, 93, 0.45);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), height 200ms ease, opacity 160ms ease;
+}
+
+.ev-sb-sub-pill.is-visible {
+  opacity: 1;
+}
+
+.ev-sb-sub-item {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: rgba(250, 247, 242, 0.88);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(-6px, 0, 0);
+  transition:
+    color 160ms ease,
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sb-stagger, 0) * 30ms),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sb-stagger, 0) * 30ms);
+}
+
+.ev-sb-submenu.is-open .ev-sb-sub-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ev-sb-sub-item:hover {
+  color: #FED392;
+}
+
+.ev-sb-sub-item.is-danger:hover {
+  color: #FDA4AF;
+}
+
+.ev-sb-sub-caret {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: rgba(233, 192, 128, 0.75);
+  opacity: 0;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.ev-glass-sidebar.is-expanded .ev-sb-sub-caret {
+  opacity: 1;
+}
+
+.ev-sb-item.is-sub-open .ev-sb-sub-caret {
+  transform: translateX(2px);
+  color: #FED392;
+}
+
+/* Mobile Smooth Accordion Submenu inside Offcanvas Nav */
+.ev-mob-acc-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--ev-ink);
+  cursor: pointer;
+}
+
+.ev-mob-acc-btn:hover {
+  background: rgba(201, 162, 93, 0.12);
+}
+
+.ev-mob-acc-caret {
+  font-size: 0.78rem;
+  color: var(--ev-accent);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-mob-acc-item.is-open .ev-mob-acc-caret {
+  transform: rotate(180deg);
+}
+
+.ev-mob-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-mob-acc-item.is-open .ev-mob-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+.ev-mob-acc-inner {
+  overflow: hidden;
+  padding-left: 0.9rem;
+}
+
+.ev-mob-acc-sub {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0.46rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: var(--ev-muted);
+  display: block;
+  cursor: pointer;
+}
+
+.ev-mob-acc-sub:hover {
+  color: var(--ev-accent);
+  background: rgba(201, 162, 93, 0.1);
+}
+
+@media (max-width: 768px) {
+  .ev-sb-submenu {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   8O. HOME STUDIO 3D INTERACTIVE 360° PREVIEW & MOBILE GLASSY TOP NAV
+   ========================================================================== */
+.ev-home-studio-3d-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14241E;
+  border: 0.5px solid rgba(201, 162, 93, 0.48);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.34);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.ev-home-studio-3d-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+.ev-home-studio-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ev-home-studio-3d-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 30, 24, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.5px solid rgba(201, 162, 93, 0.52);
+  color: #FED392;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* Mobile Glassy Top Pill Nav & Frosted Offcanvas Drawer (<= 768px) */
+@media (max-width: 768px) {
+  .ev-topline {
+    display: none !important;
+  }
+
+  body:not(.on-auth) #header.site-header {
+    display: block !important;
+    position: fixed !important;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 1050 !important;
+    border-radius: 20px;
+    background: rgba(22, 38, 32, 0.76) !important;
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 0.5px solid rgba(201, 162, 93, 0.48) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  body:not(.on-auth) #header .ev-navbar {
+    padding: 0.4rem 0.55rem;
+    min-height: 52px;
+    background: transparent !important;
+  }
+
+  body:not(.on-auth) #header .ev-navbar > .container {
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  body:not(.on-auth) #header .ev-brand {
+    color: #FAF7F2 !important;
+    font-size: 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  body:not(.on-auth) #header .ev-nav-actions {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    margin-left: auto;
+  }
+
+  /* Ẩn nút chữ "Đăng xuất" dài và nút Yêu thích khỏi thanh top Mobile để giữ gọn 1 hàng duy nhất (đều có trong Menu ☰) */
+  body:not(.on-auth) #header [data-act="logout"],
+  body:not(.on-auth) #header [data-act="header-wish"] {
+    display: none !important;
+  }
+
+  body:not(.on-auth) #header .ev-nav-action,
+  body:not(.on-auth) #header .navbar-toggler {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50% !important;
+    color: #FAF7F2 !important;
+    border: 0.5px solid rgba(201, 162, 93, 0.42) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  body:not(.on-auth) #header .ev-nav-action.ev-btn,
+  body:not(.on-auth) #header [data-act="header-account"].ev-btn {
+    width: auto;
+    padding: 0 11px !important;
+    border-radius: 999px !important;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  body:not(.on-auth):not(.on-home) #main {
+    padding-top: 76px;
+  }
+
+  /* Ngăn kéo Menu di động kính mờ đồng bộ Glassy Nav */
+  #mobileNavOffcanvas.offcanvas {
+    background: rgba(18, 32, 26, 0.9) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-left: 0.5px solid rgba(201, 162, 93, 0.45);
+    color: #FAF7F2;
+  }
+
+  #mobileNavOffcanvas .offcanvas-header {
+    border-bottom: 0.5px solid rgba(201, 162, 93, 0.28);
+  }
+
+  #mobileNavOffcanvas .btn-close {
+    filter: invert(1) brightness(1.4);
+  }
+
+  #mobileNavOffcanvas .nav-link,
+  #mobileNavOffcanvas .ev-mob-acc-btn {
+    color: #FAF7F2;
+  }
+
+  #mobileNavOffcanvas .ev-mob-acc-sub {
+    color: rgba(233, 192, 128, 0.88);
+  }
+
+  #mobileNavOffcanvas .ev-btn-outline {
+    color: #FAF7F2;
+    border-color: rgba(201, 162, 93, 0.48);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. ACCESSIBILITY: REDUCED MOTION & COARSE POINTERS
+   -------------------------------------------------------------------------- */
+@media (pointer: coarse) {
+  .ev-stardust {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-stardust,
+  .ev-burst-spark,
+  .ev-pro-particles-canvas,
+  .ev-aurora-layer,
+  .ev-spotlight-layer,
+  .ev-foil-glare,
+  .ev-curtain-wipe,
+  .ambient-decor-layer {
+    display: none !important;
+  }
+
+  .ev-word-inner,
+  .ev-tilt-card,
+  .ev-pro-btn,
+  .ev-marquee-row,
+  .ev-card-media img,
+  .service-photo img,
+  .ev-event-tile img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    filter: none !important;
+  }
+}

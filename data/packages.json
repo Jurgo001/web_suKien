@@ -1,0 +1,110 @@
+[
+  {
+    "id": "G01",
+    "name": "Halloween · Basic",
+    "tier": "Basic",
+    "price": 3500000,
+    "guests": 30,
+    "event": "halloween",
+    "description": "Trang trí cơ bản, tư vấn chủ đề"
+  },
+  {
+    "id": "G02",
+    "name": "Halloween · Premium",
+    "tier": "Premium",
+    "price": 7000000,
+    "guests": 60,
+    "event": "halloween",
+    "description": "Trang trí, âm thanh và điều phối"
+  },
+  {
+    "id": "G03",
+    "name": "Halloween · Luxury",
+    "tier": "Luxury",
+    "price": 10500000,
+    "guests": 120,
+    "event": "halloween",
+    "description": "Thiết kế riêng, nhân sự và ghi hình"
+  },
+  {
+    "id": "G04",
+    "name": "Giáng sinh · Basic",
+    "tier": "Basic",
+    "price": 3850000,
+    "guests": 30,
+    "event": "christmas",
+    "description": "Trang trí cơ bản, tư vấn chủ đề"
+  },
+  {
+    "id": "G05",
+    "name": "Giáng sinh · Premium",
+    "tier": "Premium",
+    "price": 7700000,
+    "guests": 60,
+    "event": "christmas",
+    "description": "Trang trí, âm thanh và điều phối"
+  },
+  {
+    "id": "G06",
+    "name": "Giáng sinh · Luxury",
+    "tier": "Luxury",
+    "price": 11550000,
+    "guests": 120,
+    "event": "christmas",
+    "description": "Thiết kế riêng, nhân sự và ghi hình"
+  },
+  {
+    "id": "G07",
+    "name": "Tết Nguyên đán · Basic",
+    "tier": "Basic",
+    "price": 4200000,
+    "guests": 30,
+    "event": "tet",
+    "description": "Trang trí cơ bản, tư vấn chủ đề"
+  },
+  {
+    "id": "G08",
+    "name": "Tết Nguyên đán · Premium",
+    "tier": "Premium",
+    "price": 8400000,
+    "guests": 60,
+    "event": "tet",
+    "description": "Trang trí, âm thanh và điều phối"
+  },
+  {
+    "id": "G09",
+    "name": "Tết Nguyên đán · Luxury",
+    "tier": "Luxury",
+    "price": 12600000,
+    "guests": 120,
+    "event": "tet",
+    "description": "Thiết kế riêng, nhân sự và ghi hình"
+  },
+  {
+    "id": "G10",
+    "name": "Đám cưới · Basic",
+    "tier": "Basic",
+    "price": 4550000,
+    "guests": 30,
+    "event": "wedding",
+    "description": "Trang trí cơ bản, tư vấn chủ đề"
+  },
+  {
+    "id": "G11",
+    "name": "Đám cưới · Premium",
+    "tier": "Premium",
+    "price": 9100000,
+    "guests": 60,
+    "event": "wedding",
+    "description": "Trang trí, âm thanh và điều phối"
+  },
+  {
+    "id": "G12",
+    "name": "Đám cưới · Luxury",
+    "tier": "Luxury",
+    "price": 13650000,
+    "guests": 120,
+    "event": "wedding",
+    "description": "Thiết kế riêng, nhân sự và ghi hình"
+  }
+]

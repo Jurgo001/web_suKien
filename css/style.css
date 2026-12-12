@@ -1,0 +1,669 @@
+/* ==========================================================================
+   EVENTORA V3 — STITCH ATELIER DESIGN SYSTEM & THEME TOKENS
+   Kiến trúc: Bootstrap 5.3.3 + CSS Custom Properties (WCAG AA/AAA)
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"] {
+  /* Bề mặt & màu nền chuẩn Luxury Editorial đồng nhất 1 màu kem ngà ấm */
+  --ev-bg: #FAF7F2;
+  --ev-bg-alt: #FAF7F2;
+  --ev-surface: #FFFFFF;
+  --ev-surface-subtle: #EFEEEA;
+  --ev-surface-high: #EAE8E4;
+
+  /* Màu thương hiệu & điểm nhấn đồng thau / xanh rừng sâu */
+  --ev-primary: #00130C;
+  --ev-primary-hover: #132920;
+  --ev-primary-container: #132920;
+  --ev-on-primary-container: #DDF7E8;
+  --ev-primary-rgb: 0, 19, 12;
+
+  --ev-accent: #785923;
+  --ev-accent-gold: #9E7B42;
+  --ev-accent-soft: #FED392;
+  --ev-accent-on-soft: #281900;
+  --ev-accent-text: #785923;
+
+  /* Màu chữ tương phản cao */
+  --ev-ink: #1B1C1A;
+  --ev-muted: #424844;
+  --ev-on-dark: #FFFFFF;
+  --ev-on-dark-muted: #DDF7E8;
+
+  /* Đường viền siêu mảnh (Ultra-Thin Hairline) & đổ bóng mềm */
+  --ev-border: rgba(24, 40, 34, 0.07);
+  --ev-border-strong: rgba(24, 40, 34, 0.16);
+  --ev-shadow-sm: 0 4px 14px rgba(22, 38, 32, 0.04);
+  --ev-shadow-md: 0 12px 32px rgba(22, 38, 32, 0.06);
+  --ev-shadow-lg: 0 20px 48px rgba(22, 38, 32, 0.1);
+
+  /* Trạng thái ngữ nghĩa */
+  --ev-success: #2D6A4F;
+  --ev-danger: #BA1A1A;
+  --ev-warning: #B54708;
+
+  /* Typography, bán kính & chuyển động Stitch */
+  --ev-font-serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --ev-font-sans: 'Be Vietnam Pro', 'Recursive', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ev-radius-sm: 4px;
+  --ev-radius-md: 8px;
+  --ev-radius-lg: 12px;
+  --ev-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ev-duration: 300ms;
+
+  /* Đồng bộ biến Bootstrap 5 */
+  --bs-body-bg: var(--ev-bg);
+  --bs-body-color: var(--ev-ink);
+  --bs-body-font-family: var(--ev-font-sans);
+  --bs-secondary-color: var(--ev-muted);
+  --bs-border-color: var(--ev-border);
+  --bs-tertiary-bg: var(--ev-bg-alt);
+  --bs-card-bg: var(--ev-surface);
+  --bs-card-border-color: var(--ev-border);
+  --bs-modal-bg: var(--ev-surface);
+  --bs-offcanvas-bg: var(--ev-surface);
+  --bs-primary: var(--ev-primary);
+  --bs-primary-rgb: 0, 19, 12;
+  --bs-link-color: var(--ev-primary);
+  --bs-link-hover-color: var(--ev-accent);
+}
+
+body.dark,
+[data-bs-theme="dark"] {
+  /* Bề mặt & màu nền chuẩn Google Stitch Atelier (Dark) */
+  --ev-bg: #131412;
+  --ev-bg-alt: #1B1C1A;
+  --ev-surface: #1F201E;
+  --ev-surface-subtle: #2A2A28;
+  --ev-surface-high: #343532;
+
+  /* Màu thương hiệu & điểm nhấn trên nền tối */
+  --ev-primary: #132920;
+  --ev-primary-hover: #1F352B;
+  --ev-primary-container: #132920;
+  --ev-on-primary-container: #DDF7E8;
+  --ev-primary-rgb: 19, 41, 32;
+
+  --ev-accent: #E9C080;
+  --ev-accent-gold: #E9C080;
+  --ev-accent-soft: #FED392;
+  --ev-accent-on-soft: #281900;
+  --ev-accent-text: #E9C080;
+
+  /* Màu chữ sáng ngà tương phản sắc nét */
+  --ev-ink: #E4E2DE;
+  --ev-muted: #C2C8C3;
+  --ev-on-dark: #FFFFFF;
+  --ev-on-dark-muted: #DDF7E8;
+
+  /* Đường viền siêu mảnh & đổ bóng Dark Mode */
+  --ev-border: rgba(217, 187, 134, 0.14);
+  --ev-border-strong: rgba(217, 187, 134, 0.28);
+  --ev-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --ev-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --ev-shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.44);
+
+  --ev-success: #6EE7B7;
+  --ev-danger: #FFB4AB;
+  --ev-warning: #FDB022;
+
+  /* Đồng bộ biến Bootstrap 5 Dark */
+  --bs-body-bg: var(--ev-bg);
+  --bs-body-color: var(--ev-ink);
+  --bs-secondary-color: var(--ev-muted);
+  --bs-border-color: var(--ev-border);
+  --bs-tertiary-bg: var(--ev-bg-alt);
+  --bs-card-bg: var(--ev-surface);
+  --bs-card-border-color: var(--ev-border);
+  --bs-modal-bg: var(--ev-surface);
+  --bs-offcanvas-bg: var(--ev-surface);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ev-ink);
+  --bs-table-border-color: var(--ev-border);
+  --bs-link-color: var(--ev-accent);
+  --bs-link-hover-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY & GLOBAL RESET
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ev-bg);
+  color: var(--ev-ink);
+  font-family: var(--ev-font-sans);
+  font-size: 14px;
+  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1), color 400ms ease;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+h1,
+h2,
+.font-serif {
+  font-family: var(--ev-font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--ev-ink);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+h3,
+h4,
+h5 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ev-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ev-accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  background: var(--ev-primary);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 0 0 var(--ev-radius-sm) var(--ev-radius-sm);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 0;
+}
+
+/* ==========================================================================
+   ROUTE PROGRESS BAR & VIEW TRANSITIONS
+   ========================================================================== */
+
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 2050;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ev-accent), var(--ev-accent-soft), var(--ev-accent));
+  opacity: 0;
+  transition: width 260ms var(--ev-ease), opacity 200ms ease;
+}
+
+.route-progress.active {
+  opacity: 1;
+}
+
+::view-transition-old(root) {
+  animation: ev-vt-out 180ms var(--ev-ease) both;
+}
+
+::view-transition-new(root) {
+  animation: ev-vt-in var(--ev-duration) var(--ev-ease) both;
+}
+
+@keyframes ev-vt-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ev-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: ev-view-rise var(--ev-duration) var(--ev-ease) both;
+}
+
+@keyframes ev-view-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SECTIONS, LABELS & BUTTONS (STITCH PILL SYSTEM)
+   ========================================================================== */
+
+.ev-section {
+  padding: 80px 0;
+  background-color: var(--ev-bg);
+}
+
+.ev-section-alt {
+  background-color: var(--ev-bg-alt);
+  border-top: 1px solid var(--ev-border);
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ev-accent-text);
+  margin-bottom: 0.5rem;
+}
+
+.ev-muted {
+  color: var(--ev-muted) !important;
+}
+
+.ev-section-head {
+  margin-bottom: 2rem;
+}
+
+.ev-section-head p {
+  max-width: 520px;
+  color: var(--ev-muted);
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.ev-pagehead {
+  padding: 3rem 0 2rem;
+  background-color: var(--ev-bg);
+  border-bottom: 1px solid var(--ev-border);
+}
+
+.ev-pagehead h1 {
+  font-size: clamp(2rem, 3.6vw, 2.65rem);
+  margin-bottom: 0.45rem;
+}
+
+.ev-pagehead p {
+  color: var(--ev-muted);
+  max-width: 620px;
+  margin-bottom: 0;
+}
+
+.ev-content {
+  padding: 2.5rem 0 4.5rem;
+  min-height: 55vh;
+}
+
+/* Hệ thống nút bấm Stitch Pill */
+.ev-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.62rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.84rem;
+  letter-spacing: 0.015em;
+  border: 1px solid var(--ev-primary);
+  background-color: var(--ev-primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 150ms var(--ev-ease), background-color 160ms ease-out, border-color 160ms ease-out, opacity 160ms ease-out, color 160ms ease-out;
+}
+
+.ev-btn:hover {
+  background-color: var(--ev-primary-hover);
+  border-color: var(--ev-primary-hover);
+  color: #FFFFFF;
+}
+
+.ev-btn:active {
+  transform: scale(0.98);
+}
+
+.ev-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary Bronze Button (Stitch light-secondary) */
+.ev-btn-gold {
+  background-color: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: #FFFFFF;
+}
+
+.ev-btn-gold:hover {
+  opacity: 0.92;
+  background-color: var(--ev-accent);
+  border-color: var(--ev-accent);
+  color: #FFFFFF;
+}
+
+body.dark .ev-btn-gold {
+  color: #281900;
+}
+
+/* Champagne Button (Stitch light-secondary-container on dark surfaces) */
+.ev-btn-champagne {
+  background-color: var(--ev-accent-soft);
+  border-color: var(--ev-accent-soft);
+  color: var(--ev-accent-on-soft);
+}
+
+.ev-btn-champagne:hover {
+  opacity: 0.9;
+  background-color: var(--ev-accent-soft);
+  border-color: var(--ev-accent-soft);
+  color: var(--ev-accent-on-soft);
+}
+
+.ev-btn-outline {
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(24, 40, 34, 0.1);
+  border-radius: 999px;
+  color: var(--ev-ink);
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease, transform 220ms var(--ev-ease);
+}
+
+.ev-btn-outline:hover {
+  background-color: rgba(250, 247, 242, 0.96);
+  border-color: rgba(201, 162, 93, 0.45);
+  color: var(--ev-primary);
+  box-shadow: 0 8px 22px rgba(22, 38, 32, 0.08);
+}
+
+body.dark .ev-btn-outline {
+  background-color: rgba(31, 32, 30, 0.65);
+  border-color: rgba(217, 187, 134, 0.18);
+  color: var(--ev-ink);
+}
+
+body.dark .ev-btn-outline:hover {
+  background-color: rgba(31, 53, 45, 0.85);
+  border-color: rgba(217, 187, 134, 0.48);
+  color: #FFFFFF;
+}
+
+.ev-btn-light {
+  background-color: rgba(19, 41, 32, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 187, 134, 0.28);
+  border-radius: 999px;
+  color: var(--ev-on-primary-container);
+}
+
+.ev-btn-light:hover {
+  background-color: rgba(19, 41, 32, 0.9);
+  border-color: rgba(217, 187, 134, 0.6);
+  color: #FFFFFF;
+}
+
+.ev-btn-sm {
+  min-height: 34px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.ev-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ev-border);
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ev-ink);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 180ms var(--ev-ease), border-color 180ms ease-out, color 180ms ease-out, background-color 180ms ease-out;
+}
+
+body.dark .ev-icon-btn {
+  background-color: rgba(31, 32, 30, 0.7);
+}
+
+.ev-icon-btn:hover {
+  border-color: var(--ev-primary);
+  color: var(--ev-accent);
+}
+
+body.dark .ev-icon-btn:hover {
+  border-color: var(--ev-accent);
+}
+
+.ev-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.ev-icon-btn.is-active {
+  color: var(--ev-danger);
+  border-color: var(--ev-danger);
+}
+
+/* Panel & Card bề mặt kiến trúc Stitch */
+.ev-panel {
+  background-color: var(--ev-surface);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-md);
+  padding: 1.5rem;
+}
+
+.ev-panel-subtle {
+  background-color: var(--ev-bg-alt);
+  border: 1px solid var(--ev-border);
+  border-radius: var(--ev-radius-md);
+  padding: 1.5rem;
+}
+
+.ev-price {
+  font-weight: 600;
+  color: var(--ev-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-old-price {
+  font-size: 0.8rem;
+  text-decoration: line-through;
+  color: var(--ev-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ev-accent-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ev-empty {
+  padding: 3.25rem 1.5rem;
+  text-align: center;
+  background-color: var(--ev-surface);
+  border: 1px dashed var(--ev-border-strong);
+  border-radius: var(--ev-radius-md);
+  color: var(--ev-muted);
+}
+
+/* Badges & Storage Status Pill */
+.ev-badge-rent {
+  background-color: var(--ev-surface);
+  color: var(--ev-ink);
+  border: 1px solid var(--ev-border);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.ev-badge-buy {
+  background-color: var(--ev-accent);
+  color: #FFFFFF;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+body.dark .ev-badge-buy {
+  color: #281900;
+}
+
+.ev-storage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #DDF7E8;
+}
+
+.ev-storage-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #9CA3AF;
+  display: inline-block;
+}
+
+.ev-storage-badge.is-online::before {
+  background-color: #34D399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+}
+
+.ev-storage-badge-surface {
+  border-color: var(--ev-border);
+  background-color: var(--ev-bg-alt);
+  color: var(--ev-ink);
+}
+
+.ev-storage-badge-surface.is-online {
+  border-color: rgba(45, 106, 79, 0.45);
+  background-color: rgba(45, 106, 79, 0.08);
+  color: var(--ev-success);
+}
+
+/* ==========================================================================
+   HOME STUDIO 3D FRAME & CONCEPT GRID (CÂN ĐỐI, KHÔNG CHÈN MÉP KHUNG)
+   ========================================================================== */
+#home-stage-3d.ev-banner {
+  padding: clamp(1.25rem, 2.6vw, 2.25rem);
+  border-radius: 20px;
+  border: 1px solid rgba(201, 162, 93, 0.22);
+  background: linear-gradient(145deg, rgba(16, 39, 30, 0.96) 0%, rgba(11, 27, 21, 0.98) 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+}
+
+.ev-home-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.8vw, 2.5rem);
+  align-items: center;
+}
+
+.ev-home-stage-frame {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.ev-home-stage-info {
+  padding: 0.25rem 0;
+}
+
+.ev-home-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ev-home-concept-grid .ev-concept-pill {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0.58rem 0.95rem;
+  min-height: 42px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ev-home-concept-grid .ev-concept-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ev-home-concept-grid .ev-concept-dot {
+  flex-shrink: 0;
+}
+
+.ev-home-cta-wrap .ev-btn {
+  width: 100%;
+  min-height: 46px;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+  .ev-home-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}

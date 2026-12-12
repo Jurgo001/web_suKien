@@ -1,0 +1,267 @@
+[
+  {
+    "id": "halloween",
+    "name": "Halloween",
+    "title": "Haunted Night",
+    "description": "Đêm huyền bí với bí ngô, nến và ánh tím.",
+    "wall": "#271b38",
+    "accent": "#ee8c44",
+    "secondary": "#8653b8",
+    "icon": "pumpkin",
+    "price": 3500000,
+    "image": "assets/images/halloween.svg",
+    "products": [
+      "P037",
+      "P038",
+      "P039",
+      "P040"
+    ]
+  },
+  {
+    "id": "christmas",
+    "name": "Giáng sinh",
+    "title": "Winter Wonderland",
+    "description": "Không gian ấm áp với cây thông, quà và ánh đèn.",
+    "wall": "#173e38",
+    "accent": "#d7ac71",
+    "secondary": "#a13d49",
+    "icon": "tree",
+    "price": 3850000,
+    "image": "assets/images/christmas.svg",
+    "products": [
+      "P041",
+      "P042",
+      "P043",
+      "P044"
+    ]
+  },
+  {
+    "id": "tet",
+    "name": "Tết Nguyên đán",
+    "title": "Xuân Sum Vầy",
+    "description": "Sắc đỏ vàng, hoa mai, đèn lồng và bàn trà.",
+    "wall": "#7c252b",
+    "accent": "#efbd58",
+    "secondary": "#e66f62",
+    "icon": "lantern",
+    "price": 4200000,
+    "image": "assets/images/tet.svg",
+    "products": [
+      "P045",
+      "P046",
+      "P047",
+      "P048"
+    ]
+  },
+  {
+    "id": "wedding",
+    "name": "Đám cưới",
+    "title": "Eternal Love",
+    "description": "Cổng hoa thanh lịch và ánh nến lãng mạn.",
+    "wall": "#c4a79b",
+    "accent": "#f5e4d8",
+    "secondary": "#a76c7e",
+    "icon": "arch",
+    "price": 4550000,
+    "image": "assets/images/wedding.svg",
+    "products": [
+      "P013",
+      "P014",
+      "P015",
+      "P016"
+    ]
+  },
+  {
+    "id": "birthday",
+    "name": "Sinh nhật",
+    "title": "Birthday Celebration",
+    "description": "Bong bóng pastel, bánh kem và confetti.",
+    "wall": "#927998",
+    "accent": "#f4c6cc",
+    "secondary": "#f9db92",
+    "icon": "balloon",
+    "price": 4900000,
+    "image": "assets/images/birthday.svg",
+    "products": [
+      "P029",
+      "P030",
+      "P031",
+      "P032"
+    ]
+  },
+  {
+    "id": "valentine",
+    "name": "Valentine",
+    "title": "Romantic Night",
+    "description": "Sắc hồng đỏ cùng ánh nến dịu dàng.",
+    "wall": "#672c46",
+    "accent": "#f5a7b7",
+    "secondary": "#b94060",
+    "icon": "heart",
+    "price": 5250000,
+    "image": "assets/images/valentine.svg",
+    "products": [
+      "P049",
+      "P050",
+      "P051",
+      "P052"
+    ]
+  },
+  {
+    "id": "graduation",
+    "name": "Tốt nghiệp",
+    "title": "New Beginning",
+    "description": "Sân khấu vinh danh, sao vàng và kỷ niệm.",
+    "wall": "#233c60",
+    "accent": "#e7c26b",
+    "secondary": "#edf0f8",
+    "icon": "star",
+    "price": 5600000,
+    "image": "assets/images/graduation.svg",
+    "products": []
+  },
+  {
+    "id": "garden",
+    "name": "Ngoài trời",
+    "title": "Garden Party",
+    "description": "Vườn xanh, hoa tươi và bàn tiệc ngoài trời.",
+    "wall": "#55745d",
+    "accent": "#f4d6aa",
+    "secondary": "#e9a9b1",
+    "icon": "flower",
+    "price": 5950000,
+    "image": "assets/images/garden.svg",
+    "products": [
+      "P025",
+      "P026",
+      "P027",
+      "P028"
+    ]
+  },
+  {
+    "id": "music",
+    "name": "Âm nhạc",
+    "title": "Neon Festival",
+    "description": "Sân khấu neon, loa và ánh đèn chuyển sắc.",
+    "wall": "#171d43",
+    "accent": "#70d8e9",
+    "secondary": "#de75cc",
+    "icon": "speaker",
+    "price": 6300000,
+    "image": "assets/images/music.svg",
+    "products": [
+      "P001",
+      "P002",
+      "P003",
+      "P004"
+    ]
+  },
+  {
+    "id": "moon",
+    "name": "Trung thu",
+    "title": "Moonlight Festival",
+    "description": "Trăng vàng, đèn lồng và màu xanh đêm.",
+    "wall": "#203850",
+    "accent": "#f5cf78",
+    "secondary": "#dc7150",
+    "icon": "lantern",
+    "price": 6650000,
+    "image": "assets/images/moon.svg",
+    "products": [
+      "P045",
+      "P046",
+      "P047",
+      "P048"
+    ]
+  },
+  {
+    "id": "corporate",
+    "name": "Hội nghị",
+    "title": "Corporate Excellence",
+    "description": "Sân khấu chuyên nghiệp và hàng ghế hiện đại.",
+    "wall": "#284364",
+    "accent": "#98c4da",
+    "secondary": "#d9dce7",
+    "icon": "screen",
+    "price": 7000000,
+    "image": "assets/images/corporate.svg",
+    "products": [
+      "P021",
+      "P022",
+      "P023",
+      "P024"
+    ]
+  },
+  {
+    "id": "vintage",
+    "name": "Vintage",
+    "title": "Vintage Memories",
+    "description": "Gỗ ấm, hoa khô và bảng màu hoài cổ.",
+    "wall": "#72513e",
+    "accent": "#d9b58d",
+    "secondary": "#a9a07a",
+    "icon": "flower",
+    "price": 7350000,
+    "image": "assets/images/vintage.svg",
+    "products": [
+      "P025",
+      "P026",
+      "P027",
+      "P028"
+    ]
+  },
+  {
+    "id": "sakura",
+    "name": "Nhật Bản",
+    "title": "Sakura Festival",
+    "description": "Cành anh đào, đèn giấy và không gian thiền.",
+    "wall": "#a97b8a",
+    "accent": "#f9d7df",
+    "secondary": "#f3ede2",
+    "icon": "flower",
+    "price": 7700000,
+    "image": "assets/images/sakura.svg",
+    "products": [
+      "P025",
+      "P026",
+      "P027",
+      "P028"
+    ]
+  },
+  {
+    "id": "boho",
+    "name": "Bohemian",
+    "title": "Boho Dream",
+    "description": "Macramé, cỏ pampas và sắc đất tự nhiên.",
+    "wall": "#9e7054",
+    "accent": "#ecd4ab",
+    "secondary": "#7e967a",
+    "icon": "arch",
+    "price": 8050000,
+    "image": "assets/images/boho.svg",
+    "products": [
+      "P013",
+      "P014",
+      "P015",
+      "P016"
+    ]
+  },
+  {
+    "id": "cyber",
+    "name": "Cyberpunk",
+    "title": "Cyberpunk Night",
+    "description": "Khối hình tương lai và ánh neon xanh tím.",
+    "wall": "#251a43",
+    "accent": "#63e4e8",
+    "secondary": "#d55ebc",
+    "icon": "screen",
+    "price": 8400000,
+    "image": "assets/images/cyber.svg",
+    "products": [
+      "P021",
+      "P022",
+      "P023",
+      "P024"
+    ]
+  }
+]
